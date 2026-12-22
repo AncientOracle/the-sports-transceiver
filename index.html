@@ -323,7 +323,7 @@ body.eink .hint a,body.eink .log,body.eink .msg,body.eink .ver,body.eink .mode,b
   <div class="tools"><button type="button" id="copy">Copy log rows</button><button type="button" id="reload">Refresh log</button><button type="button" id="restore" hidden>Restore removed stations</button></div>
 
   <div class="mode" id="mode"></div>
-  <div class="ver">Edition of 22 December 2026, seventh printing. Receiving log carried over from The Aether Ear, ninth printing.</div>
+  <div class="ver">Edition of 22 December 2026, eighth printing. Receiving log carried over from The Aether Ear, ninth printing.</div>
  </section>
 
  <p class="foot">&copy; 2026 Cosmopolite. Vibe-coded with Claude. MIT licence. Stations belong to their broadcasters.</p>
@@ -378,8 +378,13 @@ const SEED = [
  {name:'LAist 89.3',short:'LAist',url:'https://laist.streamguys1.com/kpcc-mp3',band:'FM',khz:89300,country:'California, United States',code:'US',genre:'NPR news and talk, your mixed bag'},
  {name:'KCRW 89.9 Santa Monica College',short:'KCRW',url:'https://streams.kcrw.com/kcrw_aac',band:'FM',khz:89900,country:'California, United States',code:'US',genre:'NPR, music and talk, your mixed bag'},
  {name:'KSFS San Francisco State',short:'KSFS',url:'https://us2.maindigitalstream.com/ssl/KSFS',band:'FM',khz:90700,country:'California, United States',code:'US',genre:'Cal State college radio (online)'},
- {name:'KANM Texas A&M',short:'KANM',url:'https://icecast.kanm.org/listen',band:'FM',khz:91100,country:'Texas, United States',code:'US',genre:'College radio, freeform (online)'},
+ {name:'KANM Texas A&M',short:'KANM',url:'https://icecast.kanm.org/listen',band:'FM',khz:90300,country:'Texas, United States',code:'US',genre:'College radio, freeform (online)'},
  {name:'Radio K University of Minnesota',short:'Radio K',url:'https://radiok.broadcasttool.stream/play_256',band:'FM',khz:91500,country:'Minnesota, United States',code:'US',genre:'College radio, indie'},
+ {name:'WKCR 89.9 Columbia University',short:'WKCR',url:'https://wkcr.streamguys1.com/live',band:'FM',khz:90100,freq:'89.9 MHz',country:'New York, United States',code:'US',genre:'Columbia student radio, jazz and Lions sports'},
+ {name:'WVBR 93.5 Cornell',short:'WVBR',url:'https://streaming.live365.com/a25496',band:'FM',khz:90500,freq:'93.5 MHz',country:'Ithaca, New York, United States',code:'US',genre:'Cornell student radio, rock'},
+ {name:'WHRB 95.3 Harvard',short:'WHRB',url:'https://stream.whrb.org/whrb-mp3',band:'FM',khz:90900,freq:'95.3 MHz',country:'Massachusetts, United States',code:'US',genre:'Harvard student radio and Crimson sports'},
+ {name:'WREK 91.1 Georgia Tech',short:'WREK',url:'https://streaming.wrek.org/main/128kb.mp3',band:'FM',khz:91100,country:'Atlanta, Georgia, United States',code:'US',genre:'Georgia Tech student radio'},
+ {name:'KGOU 106.3 University of Oklahoma',short:'KGOU',url:'https://playerservices.streamtheworld.com/api/livestream-redirect/KGOUFM_64.mp3',band:'FM',khz:91300,freq:'106.3 MHz',country:'Norman, Oklahoma, United States',code:'US',genre:'OU public radio, NPR, your mixed bag'},
  {name:'KCSB 91.9 UC Santa Barbara',short:'KCSB',url:'https://kcsb.streamguys1.com/live',band:'FM',khz:91900,country:'California, United States',code:'US',genre:'College radio'}
 ].map(s => ({discovered:'2026-12-22', notes:'Built-in station', ...s}));
 const SPORTY = /sport|cricket|football|soccer|futbol|fútbol|futebol|deport|calcio|hockey|baseball|basketball|rugby|nfl|nba|mlb|nhl|racing|tennis|golf|espn|talksport|spor\b|ballon|olymp/i;
@@ -631,7 +636,7 @@ function showStation(){
  else if (!s) { $('now').textContent = 'Searching the band…'; }
  else {
   $('now').innerHTML = '<i class="rcv">Receiving </i>' + esc(s.name);
-  $('sub').textContent = [fmt(s.band, +s.khz), s.country, s.genre].filter(Boolean).join(' · ');
+  $('sub').textContent = [s.freq || fmt(s.band, +s.khz), s.country, s.genre].filter(Boolean).join(' · ');
  }
  fitReadout(); spinTumbler();
 }
@@ -805,7 +810,7 @@ function adopt(list){
  rawList = list; const g = gone();
  const have = new Set(list.map(t => norm(t.url)));
  const seedBy = new Map(SEED.map(t => [norm(t.url), t]));
- stations = list.concat(SEED.filter(t => !have.has(norm(t.url)))).filter(s => !g.has(norm(s.url)) && !WITHDRAWN.has(norm(s.url))).map(s => { const sd = seedBy.get(norm(s.url)); return {...s, khz: +(sd ? sd.khz : s.khz) || 0, band: (sd && sd.band) || s.band || 'SW'}; });
+ stations = list.concat(SEED.filter(t => !have.has(norm(t.url)))).filter(s => !g.has(norm(s.url)) && !WITHDRAWN.has(norm(s.url))).map(s => { const sd = seedBy.get(norm(s.url)); return {...s, khz: +(sd ? sd.khz : s.khz) || 0, band: (sd && sd.band) || s.band || 'SW', freq: sd ? sd.freq : s.freq}; });
  $('restore').hidden = !g.size;
  current = u ? stations.find(t => norm(t.url) === norm(u)) || null : null;
  drawDial(); drawList(); drawTumbler(); showStation(); update(false);
