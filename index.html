@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Sports Transceiver</title>
+<meta name="claude:search" content="A crème Art Deco table radio that plays only live sports stations from around the world. Turn the big Bakelite knob to tune across long, medium and short wave, and the flag of the station's country rolls into view on a little tumbler beside the readout. A 1960s earbud hangs on a twisted-pair wire. A receiving log lists every station with its country, genre and the date it was logged. A three-position switch picks a phone, tablet or black-and-white e-ink view.">
+<meta name="author" content="Cosmopolite">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Limelight&family=Poiret+One&family=Josefin+Sans:ital,wght@0,400;0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#1f3b38,#0f1f1d);--bg2:light-dark(#173230,#0a1514);
+ --creme:#efe3c4;--creme2:#e2d2a8;--creme3:#cdb985;--ink:#2a1a0e;--chrome1:#f7f4ee;--chrome2:#9aa1a6;
+ --brass:#c9a24a;--red:#b3261e;--page-ink:light-dark(#f3ead2,#eadfc4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--page-ink);font:16px/1.55 'Josefin Sans',system-ui,sans-serif;overflow-x:clip;
+ background:repeating-conic-gradient(from 0deg at 50% -10%,rgba(201,162,74,.07) 0 2deg,transparent 2deg 9deg),linear-gradient(180deg,var(--bg),var(--bg2));min-height:100vh}
+.wrap{max-width:880px;margin:0 auto;padding:28px 16px 48px}
+button{font:inherit}
+:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
+
+/* ---------- the cabinet: crème Bakelite, streamline speed lines, stepped crest ---------- */
+.set{position:relative;margin:34px auto 0}
+.radio{position:relative;background:
+  linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 18%,rgba(0,0,0,0) 80%,rgba(80,55,20,.18)),
+  radial-gradient(120% 90% at 30% 20%,var(--creme),var(--creme2) 70%,var(--creme3));
+ border-radius:64px 64px 26px 26px;padding:58px 34px 30px;color:var(--ink);
+ box-shadow:0 2px 0 #fff8 inset,0 -6px 14px rgba(90,60,20,.25) inset,0 28px 50px rgba(0,0,0,.45),0 6px 0 #b9a271}
+/* stepped (ziggurat) crest */
+.crest{position:absolute;left:50%;top:-30px;transform:translateX(-50%);display:flex;align-items:flex-end;gap:0}
+.crest i{display:block;background:linear-gradient(180deg,var(--creme),var(--creme2));box-shadow:0 -1px 0 #fff9 inset}
+.crest i:nth-child(1),.crest i:nth-child(5){width:40px;height:14px;border-radius:8px 8px 0 0}
+.crest i:nth-child(2),.crest i:nth-child(4){width:44px;height:24px;border-radius:10px 10px 0 0}
+.crest i:nth-child(3){width:150px;height:34px;border-radius:14px 14px 0 0}
+.plate{position:absolute;left:50%;top:-20px;transform:translateX(-50%);z-index:2;white-space:nowrap;text-align:center;
+ font:400 min(24px,calc(6vw / var(--z,1)))/1 'Limelight',serif;color:var(--ink);padding:10px 26px 8px;border-radius:999px;
+ background:linear-gradient(180deg,var(--chrome1),#d7d9da 45%,#a9aeb2 55%,#eef0f0);box-shadow:0 2px 4px rgba(0,0,0,.35),0 1px 0 #fff inset}
+.plate small{display:block;font:600 11px/1.2 'Josefin Sans',sans-serif;letter-spacing:.18em;margin-top:4px;color:#4b3a26}
+/* chrome speed lines sweeping round the left flank */
+.speed{position:absolute;left:0;top:96px;width:42%;display:grid;gap:9px;pointer-events:none}
+.speed i{height:5px;border-radius:0 6px 6px 0;background:linear-gradient(180deg,#fff,#b9bec2 50%,#7f868b);box-shadow:0 1px 2px rgba(0,0,0,.3)}
+.speed i:nth-child(2){width:86%}.speed i:nth-child(3){width:72%}
+.speed.r{left:auto;right:0;top:auto;bottom:70px;width:22%;justify-items:end}.speed.r i{border-radius:6px 0 0 6px}
+
+.face{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px 26px;align-items:center;margin-top:16px}
+/* signal meter between Art Deco wings: the three chrome speed lines on the right, mirrored on the left */
+.wing{position:absolute;top:50%;transform:translateY(-50%);width:calc(39.5% - 5px);display:grid;gap:9px;pointer-events:none}
+.wing.r{left:calc(60.5% + 5px);justify-items:start}.wing.l{right:calc(60.5% + 5px);justify-items:end}
+.wing i{display:block;height:5px;width:100%;background:linear-gradient(180deg,#fff,#b9bec2 50%,#7f868b);box-shadow:0 1px 2px rgba(0,0,0,.3)}
+.wing.r i{border-radius:0 6px 6px 0}.wing.l i{border-radius:6px 0 0 6px}
+.wing i:nth-child(2){width:86%}.wing i:nth-child(3){width:72%}
+.bolt{position:relative;width:100%;max-width:520px;aspect-ratio:520/64;margin:8px auto 0}
+.meter{position:absolute;left:50%;top:50%;width:21%;aspect-ratio:96/56;transform:translate(-50%,-50%);border-radius:12px 12px 8px 8px;overflow:hidden;
+ background:radial-gradient(ellipse at 50% 100%,#fffaf0,#f3e6c4 70%,#e3d1a4);box-shadow:0 0 0 3px #f7f4ee,0 0 0 5px #8d9397,inset 0 3px 6px rgba(80,55,20,.35)}
+.meter svg{width:100%;height:100%}
+body:not(.eink) .meter{aspect-ratio:auto;top:calc(50% - 3px);height:calc(100% - 12px)}body:not(.eink) .wing{top:calc(50% - 3px)}
+/* off: the meter sits grey and ghosted; on: it glows like a lit honey lamp */
+.radio:not(.on) .meter{filter:grayscale(1);opacity:.45}
+.meter{transition:filter .45s,opacity .45s,box-shadow .45s,background .45s}
+.radio.on .meter{background:radial-gradient(ellipse at 50% 88%,#fff8dc 0%,#ffdd7a 42%,#f3b847 78%,#d9962a 100%);box-shadow:0 0 0 3px #f7f4ee,0 0 0 5px #8d9397,inset 0 3px 6px rgba(120,70,10,.3),0 0 14px 2px rgba(255,180,60,.7),0 0 30px rgba(255,170,50,.4)}
+.meter .tk{stroke:#3b2a16;stroke-width:1.2}.meter .tk.mj{stroke-width:1.8}.meter .rz{stroke:#b3261c}
+.meter text{font:700 7.5px 'Josefin Sans',sans-serif;fill:#3b2a16;text-anchor:middle}.meter text.rz{fill:#b3261c;stroke:none}
+.meter .lb{font:600 6px 'Josefin Sans',sans-serif;letter-spacing:.16em}
+/* a VU pointer: fixed length, pivoting on a little brass wheel at the foot of the scale, as on the Aether Ear */
+.meter .nd{fill:#1a0f07;stroke:#1a0f07;stroke-width:.8;stroke-linejoin:round}.meter .ndr{fill:none;stroke:#1a0f07;stroke-width:1.1;stroke-linecap:round}
+.meter .hb{fill:#d9b45a;stroke:#5e4214;stroke-width:.7}.meter .hb2{fill:#1a0f07}
+.face .dial,.face .lower,.face .bay,.face .msg{grid-column:1/-1}
+
+/* ---------- the dial window: tobacco sunburst under glass ---------- */
+.dial{position:relative;height:230px;border-radius:70px 70px 22px 22px;overflow:hidden;cursor:ew-resize;background:#2b1206;
+ box-shadow:0 0 0 7px #f7f4ee,0 0 0 9px #8d9397,0 0 0 12px #e3d6b2,inset 0 10px 24px rgba(0,0,0,.55),inset 0 -6px 14px rgba(0,0,0,.4)}
+.plates{position:absolute;inset:0}
+.fp{position:absolute;inset:0;width:100%;height:100%;transform:translateY(112%);transition:transform .34s cubic-bezier(.55,0,.8,.4);
+ box-shadow:inset 0 10px 24px rgba(0,0,0,.55),inset 0 -6px 14px rgba(0,0,0,.4)}
+.fp.up{transform:none;z-index:1;transition:transform .42s cubic-bezier(.25,1.35,.5,1) .2s}
+.fp.still{transition:none}
+.offplate{position:absolute;inset:0;z-index:3;display:grid;place-items:center;transform:none;transition:transform .42s cubic-bezier(.25,1.35,.5,1);
+ background:repeating-conic-gradient(from -90deg at 50% 118%,rgba(255,220,170,.06) 0 1.4deg,transparent 1.4deg 5deg),radial-gradient(ellipse 85% 120% at 50% 118%,#5a3419 0%,#3a2010 40%,#26140a 70%,#160b04 100%);
+ box-shadow:inset 0 10px 24px rgba(0,0,0,.6),inset 0 -6px 14px rgba(0,0,0,.45)}
+.offplate span{font:400 30px/1 'Limelight',serif;letter-spacing:.12em;text-transform:uppercase;color:#e9d6ac;text-shadow:0 2px 3px rgba(0,0,0,.6)}
+.radio.on .offplate{transform:translateY(-112%);transition:transform .34s cubic-bezier(.55,0,.8,.4)}
+.fp[data-b=LW]{background:repeating-conic-gradient(from -90deg at 50% 118%,rgba(255,250,220,.18) 0 1.4deg,transparent 1.4deg 5deg),radial-gradient(ellipse 85% 120% at 50% 118%,#fffbe0 0%,#fff08a 16%,#ffd43c 34%,#e8a81c 56%,#a86a0c 80%,#5a3604 100%)}
+.fp[data-b=MW]{background:repeating-conic-gradient(from -90deg at 50% 118%,rgba(255,250,220,.18) 0 1.4deg,transparent 1.4deg 5deg),radial-gradient(ellipse 85% 120% at 50% 118%,#fff2c4 0%,#ffd77a 18%,#f4b444 38%,#cc8424 60%,#80480e 82%,#3e2006 100%)}
+.fp[data-b=AM]{background:repeating-conic-gradient(from -90deg at 50% 118%,rgba(255,220,170,.15) 0 1.4deg,transparent 1.4deg 5deg),radial-gradient(ellipse 85% 120% at 50% 118%,#ffcf8a 0%,#e99a52 18%,#c2602c 38%,#863217 62%,#47160a 84%,#290c05 100%)}
+.fp[data-b=FM]{background:repeating-conic-gradient(from -90deg at 50% 118%,rgba(255,250,220,.18) 0 1.4deg,transparent 1.4deg 5deg),radial-gradient(ellipse 85% 120% at 50% 118%,#fff6dc 0%,#f8e2a4 20%,#e9c77a 40%,#c39a4c 63%,#7c5a26 85%,#40300f 100%)}
+.fp[data-b=SW]{background:repeating-conic-gradient(from -90deg at 50% 118%,rgba(255,250,220,.18) 0 1.4deg,transparent 1.4deg 5deg),radial-gradient(ellipse 85% 120% at 50% 118%,#ffe7a8 0%,#f7c260 18%,#df9a34 40%,#a8661a 63%,#5e320a 85%,#301806 100%)}
+.dial::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+ background:linear-gradient(160deg,rgba(255,255,255,.28),rgba(255,255,255,0) 32%),linear-gradient(0deg,rgba(255,255,255,.06),transparent 30%)}
+
+.scale line{stroke:#f6e2b4;stroke-width:1.2}.scale line.mj{stroke-width:2}
+.scale text{fill:#fbe9c0;font:600 12px 'Josefin Sans',sans-serif;text-anchor:middle}
+.scale .unit{font-size:10px;fill:#f0cf8e}
+.marks text{fill:#2a1206;font:700 12px 'Josefin Sans',sans-serif;paint-order:stroke;stroke:#ffd98d;stroke-width:3px;stroke-linejoin:round}
+.marks rect,.marks circle{fill:#2a1206}
+.scale text{font-size:10.5px}
+.scale{filter:drop-shadow(0 1px 1.2px rgba(40,18,4,.9))}
+.scale .bl{font:400 16px 'Limelight',serif;text-anchor:start;fill:#fbe9c0}.scale .bu{font-size:9.5px;text-anchor:start;fill:#f0cf8e}
+.scale .cap{font-size:10.5px;fill:#f0cf8e;letter-spacing:.08em;text-anchor:middle}.scale .cap .bl{font:400 15px 'Limelight',serif;fill:#fff3d2}
+.marks g{cursor:pointer}
+.needle{position:absolute;z-index:2;top:5%;bottom:5%;width:3px;margin-left:-1.5px;background:linear-gradient(#e83a2e,#8e140d);border-radius:2px;box-shadow:0 0 6px rgba(255,80,40,.7);transition:left .05s linear}
+.needle::before{content:"";position:absolute;left:50%;top:-6px;width:11px;height:11px;margin-left:-5.5px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#b9bec2 60%,#6c7378)}
+.radio.on .dial{filter:none}.radio:not(.on) .dial{filter:brightness(.55) saturate(.7)}
+.radio.on.locked .dial{box-shadow:0 0 0 7px #f7f4ee,0 0 0 9px #8d9397,0 0 0 12px #e3d6b2,inset 0 10px 24px rgba(0,0,0,.45),inset 0 -6px 14px rgba(0,0,0,.3),0 0 26px rgba(255,190,90,.55)}
+
+/* ---------- the big Bakelite knob ---------- */
+.knobwrap{display:grid;justify-items:center;gap:8px;font:600 12px/1 'Josefin Sans',sans-serif;letter-spacing:.12em;color:#5a4428}
+.knob{position:relative;width:min(140px,calc(34vw / var(--z,1)));aspect-ratio:1;border-radius:50%;touch-action:none;cursor:grab;
+ background:repeating-conic-gradient(#4a2b16 0 3deg,#26140a 3deg 6deg);
+ box-shadow:0 10px 16px rgba(0,0,0,.45),0 0 0 4px #e3d4ad,0 0 0 6px #a8956a}
+.knob::before{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 34% 28%,rgba(255,228,185,.32),rgba(0,0,0,0) 46%,rgba(0,0,0,.38) 100%)}
+.knob:active{cursor:grabbing}
+.knob .cap{position:absolute;inset:15%;border-radius:50%;background:radial-gradient(circle at 36% 30%,#a0714a 0%,#5e371b 30%,#311a0b 68%,#1b0e05 100%);
+ box-shadow:0 3px 6px rgba(0,0,0,.6),inset 0 2px 3px rgba(255,226,185,.35),inset 0 -5px 9px rgba(0,0,0,.5)}
+.knob .cap::after{content:"";position:absolute;left:20%;top:11%;width:42%;height:24%;border-radius:50%;background:radial-gradient(ellipse,rgba(255,240,215,.42),rgba(255,240,215,0) 70%)}
+.knob .mark{position:absolute;z-index:1;left:50%;top:18%;width:5px;height:28%;margin-left:-2.5px;border-radius:3px;background:var(--creme);box-shadow:0 0 0 1px rgba(0,0,0,.45),inset 0 -1px 1px rgba(0,0,0,.25)}
+
+/* ---------- lower panel: band window, readout, power ---------- */
+.lower{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center}
+.lower{display:contents}
+.lower .readout{justify-self:center;width:min(300px,100%);box-sizing:border-box}
+/* controls beside the knob: band buttons, then the optics switch */
+.ctl{container-type:inline-size;display:grid;gap:18px;align-content:center;justify-items:center;min-width:0}
+.cap{display:block;margin-top:7px;text-align:center;font:600 11px/1 'Josefin Sans',sans-serif;letter-spacing:.12em;color:#5a4428}
+.bands{display:grid;justify-items:center}
+.brow{display:grid;grid-auto-flow:column;grid-auto-columns:60px;gap:12px;justify-content:center}
+.bands button{display:grid;place-items:center;height:40px;min-width:0;border:0;border-radius:20px;padding:3px 0 0;cursor:pointer;font:400 19px/1 'Limelight',serif;color:#fde7b6;text-shadow:0 1px 2px #0008;text-align:center;
+ background:radial-gradient(ellipse at 50% 120%,#f0b25a,#b45f1f 55%,#4b200a);box-shadow:0 0 0 4px #f7f4ee,0 0 0 6px #8d9397,inset 0 4px 8px rgba(0,0,0,.55);
+ filter:saturate(.45) brightness(.72);transition:filter .2s,transform .12s}
+.bands button[aria-checked=true]{filter:none;transform:translateY(1px);box-shadow:0 0 0 4px #f7f4ee,0 0 0 6px #8d9397,inset 0 4px 8px rgba(0,0,0,.55),0 0 16px rgba(255,170,70,.65)}
+/* Art Deco spacer between the world bands and AM / FM: stepped chrome lines either side of a centre diamond */
+.deco{position:relative;display:block;width:min(196px,100%);height:14px;margin:9px 0 10px}
+.deco b{position:absolute;top:0;bottom:0;display:grid;gap:2px;align-content:center}
+.deco b:first-of-type{left:0;right:calc(50% + 11px);justify-items:end}.deco b:last-of-type{left:calc(50% + 11px);right:0;justify-items:start}
+.deco b i{display:block;width:100%;height:1.5px;border-radius:1px;background:linear-gradient(90deg,#7f868b,#f7f4ee 50%,#7f868b);box-shadow:0 .5px 0 rgba(0,0,0,.15)}
+.deco b i:nth-child(2){width:72%}.deco b i:nth-child(3){width:44%}
+.deco::after{content:"";position:absolute;left:50%;top:2px;width:10px;height:10px;margin-left:-5px;transform:rotate(45deg);background:radial-gradient(circle at 35% 35%,#fff,#b9bec2 55%,#6c7378);box-shadow:0 1px 2px rgba(0,0,0,.4),0 0 0 2px #e3d6b2}
+body.snug .radio{padding-left:13px;padding-right:13px}body.snug .face{column-gap:10px}
+@container (max-width:250px){.brow{grid-auto-columns:52px;gap:10px}.bands button{font-size:17px}.ctl .switch button{font-size:11px;letter-spacing:0}.ctl .switch{padding:4px}.ctl .switch .slot{left:4px;top:4px;bottom:4px;width:calc((100% - 8px) / 3)}.ctl .switch .slot::before{left:3px}.ctl .switch .slot::after{right:3px}}
+@container (max-width:175px){.brow{grid-auto-columns:44px;gap:8px}.bands button{font-size:15px}.ctl .switch button{font-size:10.5px}.ctl .switch .slot::before,.ctl .switch .slot::after{display:none}}
+.readout{background:linear-gradient(180deg,#f8f0da,#eadcb6);border-radius:14px;padding:7px 8px 7px 12px;box-shadow:inset 0 2px 5px rgba(80,55,20,.3),0 1px 0 #fff;height:84px;container-type:inline-size;display:grid;align-items:center}
+.rin{display:grid;grid-template-columns:minmax(0,1fr) 54px;gap:10px;align-items:center;height:100%}
+.rcv{font-style:normal}
+/* the readout keeps one size: four lines at most, the station's name and up to three lines about it */
+.rtxt{min-width:0;max-height:100%;overflow:hidden}
+.readout b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font:700 15px/1.25 'Josefin Sans',sans-serif;color:#24160a;overflow-wrap:anywhere;text-wrap:balance}
+.readout span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font-size:12.5px;line-height:1.25;color:#5b4730;overflow-wrap:anywhere;text-wrap:balance}
+.readout.two span{-webkit-line-clamp:2}
+/* the flag tumbler: a drum of flags that rolls the tuned country into its little window */
+.tumbler{position:relative;width:54px;height:62px;border-radius:9px;overflow:hidden;background:#120a05;box-shadow:0 0 0 2px #f7f4ee,0 0 0 3.5px #8d9397,inset 0 0 4px rgba(0,0,0,.8)}
+.tstrip{transition:transform .8s cubic-bezier(.3,1.18,.5,1)}
+.tstrip i{display:grid;place-items:center;height:62px;font:normal 34px/1 sans-serif;color:#7a6a4c;border-bottom:1px solid rgba(60,40,20,.35);box-sizing:border-box;
+ background:linear-gradient(180deg,#8a7650,#e9dcb9 26%,#fbf5e6 50%,#e9dcb9 74%,#8a7650)}
+.tstrip i.unk{font:700 22px 'Josefin Sans',sans-serif}
+.tumbler::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,0) 30%,rgba(255,255,255,.12) 46%,rgba(0,0,0,0) 56%,rgba(0,0,0,0) 70%,rgba(0,0,0,.5))}
+/* a narrow readout (a phone) keeps the same box: a smaller tumbler and type, and the word Receiving left to the flag */
+@container (max-width:250px){.rin{grid-template-columns:minmax(0,1fr) 40px;gap:7px}.tumbler{width:40px;height:48px}.tstrip i{height:48px;font-size:26px}.tstrip i.unk{font-size:18px}.readout b{font-size:13.5px}.readout span{font-size:11.5px}.rcv{display:none}}
+body.eink .tumbler{background:#fff!important;border:2px solid #000}body.eink .tumbler::after{display:none}body.eink .tstrip i{border-bottom:1px solid #000}
+/* half-moon toggle: a red handle slides across a groove, dark cherry when off, glowing red when on */
+.power{position:relative;width:100px;height:54px;border:0;padding:0;border-radius:50px 50px 12px 12px;cursor:pointer;justify-self:center;color:#3b2c1a;font:700 8.5px/1 'Josefin Sans',sans-serif;letter-spacing:.14em;
+ background:linear-gradient(180deg,#f7f8f8,#cfd3d6 45%,#8d9397 58%,#eef0f0);box-shadow:0 3px 6px rgba(0,0,0,.35),inset 0 1px 0 #fff}
+.power .lbl{position:absolute;bottom:7px}.power .off-l{left:13px}.power .on-l{right:15px}
+.power .groove{position:absolute;left:15px;right:15px;top:19px;height:14px;border-radius:7px;background:linear-gradient(180deg,#2e2014,#5e4c36);box-shadow:inset 0 2px 3px rgba(0,0,0,.65),0 1px 0 rgba(255,255,255,.6)}
+.power .lev{position:absolute;left:13px;top:16px;width:32px;height:20px;border-radius:10px;transform:translateX(0);
+ background:linear-gradient(180deg,#7a1520,#4e0a12 55%,#320509);box-shadow:inset 0 2px 2px rgba(255,140,140,.18),inset 0 -2px 3px rgba(0,0,0,.45),0 2px 3px rgba(0,0,0,.4);transition:transform .22s cubic-bezier(.5,1.6,.5,1),background .3s,box-shadow .3s}
+.radio.on .power .lev{transform:translateX(42px);background:radial-gradient(ellipse at 50% 50%,#fff1e6 0%,#ff5a40 30%,#e3241a 62%,#9c0f0a 100%);box-shadow:0 0 8px 2px rgba(255,64,40,.8),0 0 18px rgba(255,64,40,.45),inset 0 -2px 3px rgba(0,0,0,.25)}
+.power:focus-visible{outline:3px solid #e8b04a;outline-offset:3px}
+.msg{grid-column:1/-1;min-height:1.3em;font-size:14px;color:#6a4b25;text-align:center}
+.jack{position:absolute;right:56px;bottom:-9px;width:22px;height:18px;border-radius:0 0 8px 8px;background:linear-gradient(90deg,#7f868b,#f7f4ee,#7f868b);box-shadow:0 2px 3px rgba(0,0,0,.4)}
+
+/* ---------- twisted-pair wire and 1960s earbud ---------- */
+.cord{position:relative;height:172px;margin-top:-4px}
+.cord svg{position:absolute;right:0;top:0;width:100%;height:100%;overflow:visible}
+.w1{stroke:#7a4f2a}.w2{stroke:#d9c49a}.cord path{fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.cord .cinch path{stroke-width:2.2}
+.cord svg{filter:drop-shadow(0 3px 3px rgba(0,0,0,.35))}
+
+/* ---------- receiving log (carried over from The Aether Ear, ninth printing) ---------- */
+.log{margin-top:2px;background:linear-gradient(180deg,#f4ead0,#e8dab3);color:var(--ink);border-radius:26px 26px 14px 14px;padding:26px 22px 20px;box-shadow:0 16px 36px rgba(0,0,0,.35)}
+.log h2{margin:0 0 6px;font:400 30px/1.1 'Limelight',serif}
+.log p{margin:6px 0;max-width:68ch}
+.hint{font-weight:700;font-style:italic}
+.hint a{color:#7a2d10;overflow-wrap:anywhere}
+.scope{font-style:normal;margin-right:4px}
+.listwrap{position:relative;margin-top:12px}
+#list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+#list button{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 10px;align-items:center;text-align:left;padding:10px 12px;border:0;border-radius:12px;cursor:pointer;
+ background:#fbf5e4;color:var(--ink);box-shadow:0 1px 0 #fff inset,0 1px 2px rgba(80,55,20,.25);-webkit-touch-callout:none;user-select:none}
+#list button[aria-current=true]{background:#ffe6b5;box-shadow:0 0 0 2px #c46f26}
+#list .fl{grid-row:span 2;font-size:28px;line-height:1}
+#list .nm{font-weight:700}
+#list .fq{font-weight:600;color:#7a4f2a;white-space:nowrap}
+#list small{grid-column:2/-1;color:#5b4730;font-size:13px;overflow-wrap:anywhere}
+.logmenu{position:absolute;left:8%;right:8%;z-index:5;background:#fffaf0;border-radius:14px;padding:14px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.logmenu p{margin:0 0 10px;font-weight:600}
+.logmenu div{display:flex;gap:10px;flex-wrap:wrap}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.tools button,.logmenu button,.go{min-height:44px;padding:0 16px;border-radius:22px;border:0;cursor:pointer;font-weight:700;color:var(--ink);
+ background:linear-gradient(180deg,#fff,#d8dbdc);box-shadow:0 2px 4px rgba(0,0,0,.25)}
+.logmenu .del{background:linear-gradient(180deg,#e15a3e,#a2261a);color:#fff}
+/* the tweed hatch: 1960s tan grille cloth over the add-a-frequency bay */
+.bay{position:relative;height:62px;border-radius:14px;overflow:hidden;background:linear-gradient(180deg,#3a2414,#1d1108);box-shadow:inset 0 4px 12px rgba(0,0,0,.7),0 0 0 4px #f7f4ee,0 0 0 6px #8d9397;transition:height .55s cubic-bezier(.3,1.2,.5,1)}
+.bay form{display:grid;gap:10px;padding:16px clamp(12px,calc(3vw / var(--z,1)),18px);color:#f3e2bd}
+.bay label{display:grid;gap:4px;font-weight:600;font-size:14px}
+.tweed{position:absolute;inset:0;z-index:2;width:100%;border:0;border-radius:12px;cursor:pointer;display:grid;place-items:center;transition:transform .55s cubic-bezier(.5,0,.2,1);
+ background:repeating-linear-gradient(45deg,rgba(90,58,24,.55) 0 2px,transparent 2px 5px),repeating-linear-gradient(-45deg,rgba(255,236,190,.35) 0 2px,transparent 2px 5px),repeating-linear-gradient(0deg,rgba(60,36,12,.18) 0 1px,transparent 1px 3px),linear-gradient(180deg,#d8b981,#b8925a 60%,#9c7744);
+ box-shadow:inset 0 2px 0 rgba(255,245,215,.55),inset 0 -3px 6px rgba(0,0,0,.35)}
+.tweed span{display:inline-block;padding:6px 16px;border-radius:5px;background:linear-gradient(180deg,#fbf6ea,#e9dfc6 55%,#d6c8a6);color:#3b2c1a;font:700 12px/1.2 'Josefin Sans',sans-serif;letter-spacing:.2em;text-transform:uppercase;box-shadow:0 2px 4px rgba(0,0,0,.45),inset 0 1px 0 #fff,0 0 0 1px #9b8a66}
+.tweed span::after{content:" \25BE";letter-spacing:0}
+.bay.open .tweed{transform:translateY(102%)}
+.bay .shut{justify-self:center;border:0;background:none;padding:6px 14px;color:#e8d3a4;font:600 13px 'Josefin Sans',sans-serif;letter-spacing:.08em;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+body.eink .bay .shut{color:#000}
+.bay input{font:16px 'Josefin Sans',sans-serif;padding:10px 12px;border-radius:10px;border:1px solid #b9a271;background:#fffdf6;color:var(--ink)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.mode{margin-top:12px;font-size:14px;color:#5b4730}
+.ver{margin-top:6px;font-size:13px;color:#6a5638;font-style:italic}
+.foot{margin-top:22px;text-align:center;font-size:13px;opacity:.8}
+.preview{margin:0 0 16px;padding:10px 14px;border-radius:12px;background:#f4ead0;color:var(--ink);font-weight:600;display:none}
+.preview.show{display:block}
+
+/* ---------- optics: Mobile for phones, Tablet for tablets and desktops, E-ink for e-paper readers ---------- */
+.optics{display:block;width:100%}
+.switch{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:min(300px,100%);margin:0 auto;padding:5px;border-radius:999px;
+ background:linear-gradient(180deg,#8d9397,#f7f4ee 30%,#c4c8cb 60%,#7f868b);box-shadow:0 3px 8px rgba(0,0,0,.45),inset 0 1px 0 #fff}
+.switch .slot{position:absolute;left:5px;top:5px;bottom:5px;width:calc((100% - 10px) / 3);border-radius:999px;transition:transform .3s cubic-bezier(.5,1.5,.45,1);
+ background:radial-gradient(120% 140% at 30% 20%,var(--creme),var(--creme2) 70%,var(--creme3));box-shadow:0 2px 5px rgba(0,0,0,.45),inset 0 1px 0 #fff}
+.switch .slot::before,.switch .slot::after{content:"";position:absolute;top:28%;bottom:28%;width:2px;border-radius:1px;background:#a88f5c}
+.switch .slot::before{left:8px}.switch .slot::after{right:8px}
+.switch button{position:relative;z-index:1;min-height:40px;border:0;background:none;cursor:pointer;color:#3b2c1a;font:700 13px/1 'Josefin Sans',sans-serif;letter-spacing:.08em;border-radius:999px}
+.switch button[aria-checked=false]{color:#4d4d4d}
+.face{gap:20px 14px}
+.lower{gap:10px}
+.radio{padding:52px 18px 22px;border-radius:48px 48px 22px 22px}
+.crest i:nth-child(3){width:120px}
+.wrap{max-width:560px}
+body.cabinet .wrap{max-width:calc(var(--setw,560px) + 32px)}
+@media (min-width:1100px),(min-width:900px) and (orientation:landscape){
+ body.cabinet .wrap{max-width:1240px;display:grid;grid-template-columns:var(--setw,560px) minmax(0,1fr);gap:8px 32px;align-items:start}
+ body.cabinet .preview,body.cabinet .foot{grid-column:1/-1}
+ body.cabinet .log{margin-top:0;position:sticky;top:16px}
+}
+/* e-ink: black on white, no glow or gradients, nothing slides */
+body.eink{background:#fff;color:#000;font-size:18px;--page-ink:#000}
+body.eink *,body.eink *::before,body.eink *::after{background-image:none!important;box-shadow:none!important;text-shadow:none!important;filter:none!important;animation:none!important;transition:none!important}
+body.eink .radio,body.eink .dial,body.eink .readout,body.eink .log,body.eink .bands button,body.eink .power,body.eink .plate,body.eink .switch,body.eink .switch .slot,body.eink #list button,body.eink .logmenu,body.eink .tools button,body.eink .go,body.eink .bay input,body.eink .tweed,body.eink .tweed span,body.eink .knob .cap,body.eink .crest i,body.eink .preview{background:#fff!important;color:#000!important;border:2px solid #000}
+body.eink .radio{border-radius:22px}
+body.eink .dial::after,body.eink .knob .cap::after{display:none}
+body.eink .knob{background:#fff!important;border:5px dotted #000}
+body.eink .knob::before{display:none}body.eink .offplate{background:#fff!important}body.eink .offplate span{color:#000}body.eink .wing i,body.eink .needle::before,body.eink .needle{background:#000!important}
+body.eink .meter .hb{fill:#fff;stroke:#000}body.eink .meter .rz{stroke:#000;fill:#000}
+body.eink .meter{background:#fff!important;outline:3px solid #000;outline-offset:2px}body.eink .radio:not(.on) .meter{opacity:1}body.eink .radio:not(.on) .meter svg{opacity:.45}
+body.eink .scale line{stroke:#000}body.eink .scale text{fill:#000}
+body.eink .marks text{fill:#000;stroke:#fff}body.eink .marks rect,body.eink .marks circle{fill:#000}body.eink .scale .bl,body.eink .scale .bu{fill:#000}body.eink .row{opacity:.45}body.eink .row.act{opacity:1}
+body.eink .deco b i,body.eink .deco::after{background:#000!important}
+body.eink .bands button[aria-checked=true]{background:#000!important;color:#fff!important}
+body.eink .power .lev{background:#fff!important;border:2px solid #000}body.eink .radio.on .power .lev{background:#000!important}body.eink .power .groove{background:#fff!important;border:2px solid #000}
+body.eink .fp,body.eink .dial{background:#fff!important}body.eink .scale .cap,body.eink .scale .cap .bl{fill:#000}
+body.eink .switch .slot{background:#000!important}body.eink .switch button[aria-checked=true]{color:#fff}body.eink .switch button{color:#000}
+body.eink .switch .slot::before,body.eink .switch .slot::after{background:#fff!important}
+body.eink .w1{stroke:#000}body.eink .w2{stroke:#888}
+body.eink #cordsvg [fill^="url"]{fill:#fff}body.eink #cordsvg [stroke="#8c7244"]{stroke:#000}body.eink #cordsvg circle{fill:#000}
+body.eink #list button[aria-current=true]{border-width:4px}
+body.eink .logmenu .del{background:#000!important;color:#fff!important}
+body.eink .hint a,body.eink .log,body.eink .msg,body.eink .ver,body.eink .mode,body.eink #list small,body.eink #list .fq,body.eink .readout span,body.eink .knobwrap,body.eink .cap{color:#000!important}
+@media (prefers-reduced-motion:reduce){.fp,.fp.up{transition:none}.tstrip{transition:none}.bands button,.needle,.bay,.tweed{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <p class="preview" id="preview">Look-only preview. Sound plays in the full build, which opens as a file or a web page of its own.</p>
+
+ <div class="set">
+  <section class="radio" id="radio" aria-label="The Sports Transceiver">
+   <div class="crest" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+   <div class="plate">The Sports Transceiver<small>WORLD SPORTS RECEIVER</small></div>
+   <div class="bolt" aria-hidden="true">
+    <span class="wing l"><i></i><i></i><i></i></span><span class="wing r"><i></i><i></i><i></i></span>
+    <div class="meter" title="Signal strength"><svg id="meter" viewBox="0 0 96 56"></svg></div>
+   </div>
+      <div class="speed r" aria-hidden="true"><i></i><i></i></div>
+
+   <div class="face">
+    <div class="dial" id="dial">
+     <div class="plates" id="plates"></div>
+     <div class="needle" id="needle"></div>
+     <div class="offplate" aria-hidden="true"><span>Radio off</span></div>
+    </div>
+    <div class="ctl">
+     <div><div class="bands" id="bands" role="radiogroup" aria-label="Wave band"><div class="brow"><button type="button" role="radio" data-b="LW" aria-checked="false">LW</button><button type="button" role="radio" data-b="MW" aria-checked="false">MW</button><button type="button" role="radio" data-b="SW" aria-checked="false">SW</button></div><span class="deco" aria-hidden="true"><b><i></i><i></i><i></i></b><b><i></i><i></i><i></i></b></span><div class="brow"><button type="button" role="radio" data-b="AM" aria-checked="false">AM</button><button type="button" role="radio" data-b="FM" aria-checked="false">FM</button></div></div><span class="cap">Band</span></div>
+     <div class="optics"><span class="switch" id="optics" role="radiogroup" aria-label="Optics"><i class="slot" aria-hidden="true"></i><button type="button" role="radio" data-o="pocket" aria-checked="false">Mobile</button><button type="button" role="radio" data-o="cabinet" aria-checked="false">Tablet</button><button type="button" role="radio" data-o="eink" aria-checked="false">E-ink</button></span><span class="cap">Optics</span></div>
+    </div>
+    <div class="knobwrap"><div class="knob" id="tune" tabindex="0" role="slider" aria-label="Tuning knob" aria-valuemin="0" aria-valuemax="1000"><div class="cap"></div><div class="mark"></div></div>Tuning</div>
+
+    <div class="lower">
+     <div class="readout" id="readout"><div class="rin"><div class="rtxt" aria-live="polite"><b id="now">Toggle on to listen</b><span id="sub">Turn the big knob to tune</span></div><div class="tumbler" aria-hidden="true"><div class="tstrip" id="tstrip"></div></div></div></div>
+     <button class="power" id="power" type="button" role="switch" aria-checked="false" aria-label="Power"><span class="groove"></span><span class="lev"></span><span class="lbl off-l">OFF</span><span class="lbl on-l">ON</span></button>
+    </div>
+    <div class="bay" id="bay">
+    <form id="f" aria-label="Add a frequency" autocomplete="off">
+     <label>Frequency URL<input id="url" type="url" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="https://… stream address" required tabindex="-1"></label>
+     <div class="two"><label>Name (optional)<input id="name" type="text" placeholder="Station name" tabindex="-1"></label><label>Country (optional)<input id="country" type="text" placeholder="Found for you" tabindex="-1"></label></div>
+     <button class="go" type="submit" tabindex="-1">Transmit</button>
+     <button class="shut" id="shut" type="button" tabindex="-1">Close the hatch</button>
+    </form>
+     <button class="tweed" id="hatch" type="button" aria-expanded="false" aria-controls="f"><span>Add a frequency</span></button>
+    </div>
+    <div class="msg" id="msg" role="status"></div>
+   </div>
+   <span class="jack" aria-hidden="true"></span>
+  </section>
+
+  <div class="cord" aria-hidden="true">
+   <svg id="cordsvg"></svg>
+  </div>
+ </div>
+
+ <section class="log">
+  <h2>Receiving log</h2>
+  <p>Every station here broadcasts sport, apart from the college and public stations on the FM faceplate and Radio Parsifal, a local station near Teramo. Turn the knob, or tap a station here to tune straight to it. Lift the tweed hatch on the set, Add a frequency, to log another sports station: it is pencilled onto the short-wave dial and kept in the station log.</p>
+  <p class="hint">Press and hold a station to remove it from your log on this device.</p>
+  <p class="hint"><span class="scope" aria-hidden="true">&#x1F52D;</span> Find new frequencies at <a href="https://www.radio-browser.info/" target="_blank" rel="noopener">https://radio-browser.info</a> and copy the station's streaming audio link, not its web page address. The stream link must begin with https:// because plain http links will not play here.</p>
+  <div class="listwrap"><ul id="list"></ul><div class="logmenu" id="logmenu" role="dialog" aria-label="Remove station" hidden><p id="logmenuq"></p><div><button type="button" class="del" id="logdel">Remove</button><button type="button" id="logkeep">Keep</button></div></div></div>
+  <div class="tools"><button type="button" id="copy">Copy log rows</button><button type="button" id="reload">Refresh log</button><button type="button" id="restore" hidden>Restore removed stations</button></div>
+
+  <div class="mode" id="mode"></div>
+  <div class="ver">Edition of 22 December 2026, sixth printing. Receiving log carried over from The Aether Ear, ninth printing.</div>
+ </section>
+
+ <p class="foot">&copy; 2026 Cosmopolite. Vibe-coded with Claude. MIT licence. Stations belong to their broadcasters.</p>
+</div>
+
+<audio id="au" preload="none" playsinline></audio>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const PREVIEW = false;   /* true only in the look-only preview copy */
+if (PREVIEW) $('preview').classList.add('show');
+
+const BANDS = {LW:{lo:150,hi:285},MW:{lo:520,hi:1610},AM:{lo:530,hi:1700},SW:{lo:5900,hi:18000},FM:{lo:88000,hi:92000}};
+const ORDER = ['LW','MW','SW','AM','FM'];
+
+/* built-in sports stations: free public https streams, each heard playing in a browser on 22 Dec 2026.
+   Bands follow territory: LW Europe, MW the Americas outside the US, AM the United States, SW overseas (Africa, Asia, Oceania), FM college and public radio. */
+const SEED = [
+ {name:'Radio Romanista',url:'https://romanista.newradio.it/stream',band:'LW',khz:159,country:'Rome, Italy',code:'IT',genre:'AS Roma football talk'},
+ {name:'Radio Kiss Kiss Napoli',short:'Kiss Kiss',url:'https://ice07.fluidstream.net/KKNapoli.mp3',band:'LW',khz:175,country:'Naples, Italy',code:'IT',genre:'Official radio of SSC Napoli, football talk and music'},
+ {name:'Radio Marte',short:'Marte',url:'https://stream1.xdevel.com/audio0s975753-313/stream/icecast.audio',band:'LW',khz:191,country:'Naples, Italy',code:'IT',genre:'Napoli football talk, news and music'},
+ {name:'Radio Parsifal',short:'Parsifal',url:'https://stream5.xdevel.com/audio0s976542-1302/stream/icecast.audio',band:'LW',khz:210,country:'Pescara, Abruzzo, Italy',code:'IT',genre:'Local Abruzzo pop radio near Teramo (not a sports station)'},
+ {name:'ERA Sport',url:'https://radiostreaming.ert.gr/ert-erasport',band:'LW',khz:229,country:'Greece',code:'GR',genre:'Public sports radio'},
+ {name:'Eagle 7 Sports Radio',url:'https://eagle7fm-atunwadigital.streamguys1.com/eagle7fm',band:'SW',khz:11160,country:'Nigeria',code:'NG',genre:'Sports talk and music'},
+ {name:'Radio Jambo',url:'https://radiojambo-atunwadigital.streamguys1.com/radiojambo',band:'SW',khz:14955,country:'Kenya',code:'KE',genre:'Sports, news and talk in Swahili'},
+ {name:'Rádio Gaúcha',url:'https://liverdgaupoa.rbsdirect.com.br/primary/gaucha_rbs.sdp/playlist.m3u8',band:'MW',khz:600,country:'Brazil',code:'BR',genre:'Football (Grêmio and Inter) and news, Porto Alegre'},
+ {name:'Radio Rivadavia',url:'https://playerservices.streamtheworld.com/api/livestream-redirect/RIVADAVIA.mp3',band:'MW',khz:690,country:'Argentina',code:'AR',genre:'Football on La Oral Deportiva, and news, Buenos Aires'},
+ {name:'Rádio Itatiaia',url:'https://8903.brasilstream.com.br/stream',band:'MW',khz:610,country:'Brazil',code:'BR',genre:'Football, sports and news'},
+ {name:'630 CHED Edmonton',url:'https://corus.leanstream.co/CHEDAM-MP3',band:'MW',khz:630,country:'Canada',code:'CA',genre:'Sports talk, news, Oilers hockey'},
+ {name:'ESPN LA 710',url:'https://live.amperwave.net/manifest/goodkarma-kspnamaac-hlsc.m3u8',band:'AM',khz:710,country:'California, United States',code:'US',genre:'Sports talk, Los Angeles teams'},
+ {name:'ESPN 1000 Chicago',url:'https://live.amperwave.net/direct/goodkarma-wmvpammp3-ibc1',band:'AM',khz:1000,country:'United States',code:'US',genre:'Sports talk, Chicago teams'},
+ {name:'La 1030 AM',url:'https://playerservices.streamtheworld.com/api/livestream-redirect/XEQR_AM_SC',band:'MW',khz:1030,country:'Mexico',code:'MX',genre:'Sports and music'},
+ {name:'Blu Radio Bogot\u00e1',short:'Blu Radio',url:'https://playerservices.streamtheworld.com/api/livestream-redirect/BLURADIO.mp3',band:'MW',khz:1350,country:'Colombia',code:'CO',genre:'Talk and sports, Bogot\u00e1'},
+ {name:'Radio Marca',url:'https://playerservices.streamtheworld.com/api/livestream-redirect/RADIOMARCA_NACIONAL_SC',band:'LW',khz:249,country:'Spain',code:'ES',genre:'Sports talk, football'},
+ {name:'ABC Cricket',url:'https://streaming.abc-cdn.net.au/audio/hls/itinerantone.m3u8',band:'SW',khz:6100,country:'Australia',code:'AU',genre:'Live cricket commentary'},
+ {name:'Sport Nation',url:'https://sen.streamguys1.com/SENZ-AAC/playlist.m3u8',band:'SW',khz:9895,country:'New Zealand',code:'NZ',genre:'Cricket and sports talk'},
+ {name:'AIR News 24x7',url:'https://d3r9rhourdc02u.cloudfront.net/assets/radio/airdelhi01/air001_Auto.m3u8',band:'SW',khz:12425,country:'India',code:'IN',genre:'News with sports and cricket'},
+ /* Africa: more sports stations, each heard playing on 22 Dec 2026 */
+ {name:'Radio Mars',url:'https://radiomars.ice.infomaniak.ch/radiomars-128.mp3',band:'LW',khz:270,country:'Morocco',code:'MA',genre:'All-sports radio, football'},
+ {name:'Radio C\u00f4te d\u2019Ivoire',short:'Radio CI',url:'https://play.radioking.io/radio-cote-divoire1',band:'SW',khz:7365,country:'C\u00f4te d\u2019Ivoire',code:'CI',genre:'National radio, news and sports in French'},
+ {name:'Asempa FM',url:'https://mmg.streamguys1.com/AsempaFM-mp3',band:'SW',khz:8630,country:'Ghana',code:'GH',genre:'Sports, news and talk in Akan'},
+ {name:'City FM Bamenda',short:'City FM',url:'https://stream.zeno.fm/5fvvyvybabetv',band:'SW',khz:13690,country:'Cameroon',code:'CM',genre:'News, sports and talk'},
+ {name:'East Africa Radio',short:'East Africa',url:'https://eatv.radioca.st/stream',band:'SW',khz:16220,country:'Tanzania',code:'TZ',genre:'Football, sports talk and music in Swahili'},
+ /* California sports */
+ /* FM: college and public radio, at their real frequencies where they broadcast (online-only stations sit in free spots) */
+ {name:'KCSN 88.5 Cal State Northridge',short:'KCSN',url:'https://playerservices.streamtheworld.com/api/livestream-redirect/KCSNFMAAC.aac',band:'FM',khz:88500,country:'California, United States',code:'US',genre:'College radio, The SoCal Sound'},
+ {name:'KSPC 88.7 Pomona College',short:'KSPC',url:'https://kspc.radioca.st/stream?type=http&nocache=41177',band:'FM',khz:88700,country:'California, United States',code:'US',genre:'College radio'},
+ {name:'WNYU 89.1 New York University',short:'WNYU',url:'https://www.wnyu-ice-cast-relay.com/wnyu.mp3',band:'FM',khz:89100,country:'New York, United States',code:'US',genre:'College radio, new music'},
+ {name:'LAist 89.3',short:'LAist',url:'https://laist.streamguys1.com/kpcc-mp3',band:'FM',khz:89300,country:'California, United States',code:'US',genre:'NPR news and talk, your mixed bag'},
+ {name:'KCRW 89.9 Santa Monica College',short:'KCRW',url:'https://streams.kcrw.com/kcrw_aac',band:'FM',khz:89900,country:'California, United States',code:'US',genre:'NPR, music and talk, your mixed bag'},
+ {name:'KSFS San Francisco State',short:'KSFS',url:'https://us2.maindigitalstream.com/ssl/KSFS',band:'FM',khz:90700,country:'California, United States',code:'US',genre:'Cal State college radio (online)'},
+ {name:'KANM Texas A&M',short:'KANM',url:'https://icecast.kanm.org/listen',band:'FM',khz:91100,country:'Texas, United States',code:'US',genre:'College radio, freeform (online)'},
+ {name:'Radio K University of Minnesota',short:'Radio K',url:'https://radiok.broadcasttool.stream/play_256',band:'FM',khz:91500,country:'Minnesota, United States',code:'US',genre:'College radio, indie'},
+ {name:'KCSB 91.9 UC Santa Barbara',short:'KCSB',url:'https://kcsb.streamguys1.com/live',band:'FM',khz:91900,country:'California, United States',code:'US',genre:'College radio'}
+].map(s => ({discovered:'2026-12-22', notes:'Built-in station', ...s}));
+const SPORTY = /sport|cricket|football|soccer|futbol|fútbol|futebol|deport|calcio|hockey|baseball|basketball|rugby|nfl|nba|mlb|nhl|racing|tennis|golf|espn|talksport|spor\b|ballon|olymp/i;
+const LOCK = 0.014, KEY = 'sportstx.stations', STATE = 'sportstx.state', GONE = 'sportstx.removed';
+
+/* a country's flag, drawn from its two-letter code */
+const NAMES = {'united states':'US','the united states of america':'US','usa':'US','united kingdom':'GB','the united kingdom of great britain and northern ireland':'GB','england':'GB','australia':'AU','new zealand':'NZ','india':'IN','canada':'CA','spain':'ES','italy':'IT','greece':'GR','brazil':'BR','argentina':'AR','mexico':'MX','nigeria':'NG','kenya':'KE','china':'CN','france':'FR','uruguay':'UY','south africa':'ZA','pakistan':'PK','sri lanka':'LK','bangladesh':'BD','ireland':'IE','portugal':'PT','chile':'CL','colombia':'CO','peru':'PE','japan':'JP','ghana':'GH','jamaica':'JM','netherlands':'NL','the netherlands':'NL','belgium':'BE','turkey':'TR','türkiye':'TR','sweden':'SE','norway':'NO','denmark':'DK','poland':'PL','croatia':'HR','serbia':'RS','egypt':'EG','morocco':'MA','senegal':'SN','qatar':'QA','saudi arabia':'SA','south korea':'KR','philippines':'PH','indonesia':'ID','vietnam':'VN','thailand':'TH','malaysia':'MY','singapore':'SG','zimbabwe':'ZW','west indies':'JM','trinidad and tobago':'TT','switzerland':'CH','austria':'AT','hungary':'HU','czechia':'CZ','romania':'RO'};
+function codeOf(s){ const c = String(s.code || NAMES[String(s.country || '').trim().toLowerCase()] || '').toUpperCase(); return /^[A-Z]{2}$/.test(c) ? c : ''; }
+function flagOf(code){ return code ? String.fromCodePoint(...[...code].map(ch => 0x1F1E6 + ch.charCodeAt(0) - 65)) : ''; }
+
+/* ---------- storage: Google Sheet when served by Apps Script, browser storage otherwise ---------- */
+const run = (typeof google !== 'undefined' && google.script && google.script.run) ? google.script.run : null;
+const call = (fn, ...a) => new Promise((ok, bad) => run.withSuccessHandler(ok).withFailureHandler(bad)[fn](...a));
+const store = {
+ get(k, d){ try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(e){ return d; } },
+ set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+};
+const api = run ? {
+ list: () => call('listStations'),
+ add: st => call('addStation', st),
+ resolve: u => call('resolvePlaylist', u),
+ country: (u, n) => call('lookupCountry', u, n)
+} : {
+ list: async () => store.get(KEY, SEED),
+ add: async st => { const l = store.get(KEY, SEED); if (!l.some(s => norm(s.url) === norm(st.url))) { l.push(st); store.set(KEY, l); } return l; },
+ resolve: async u => u,
+ country: async (u, n) => {
+  try {
+   const r = await fetch('https://all.api.radio-browser.info/json/stations/byurl?url=' + encodeURIComponent(u));
+   const h = (await r.json()).find(x => x.country);
+   return h ? {country: h.country, code: h.countrycode || '', genre: h.tags || '', source: 'Radio Browser'} : {country: ''};
+  } catch(e) { return {country: ''}; }
+ }
+};
+
+/* ---------- state ---------- */
+const saved = store.get(STATE, {});
+let stations = [], rawList = [], band = ORDER.includes(saved.band) ? saved.band : 'SW';
+let x = isFinite(saved.x) && saved.x !== null ? +saved.x : xOf('SW', 6090);
+let on = false, current = null, knobAngle = x * 1080, settle = 0, hls = null;
+const au = $('au');
+
+function norm(u){ return String(u || '').trim().replace(/\/+$/, '').toLowerCase(); }
+function gone(){ return new Set(store.get(GONE, [])); }
+function unremove(u){ const g = gone(); if (g.delete(norm(u))) store.set(GONE, [...g]); }
+function xOf(b, khz){ const B = BANDS[b]; return Math.min(1, Math.max(0, (khz - B.lo) / (B.hi - B.lo))); }
+function khzAt(b, p){ const B = BANDS[b]; return B.lo + p * (B.hi - B.lo); }
+function esc(s){ return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]); }
+function fmt(b, k){ return b === 'SW' ? (k/1000).toFixed(2) + ' MHz' : b === 'FM' ? (k/1000).toFixed(1) + ' MHz' : Math.round(k) + ' kHz'; }
+function today(){ const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
+function freeSlot(){
+ const used = stations.filter(s => s.band === 'SW').map(s => +s.khz);
+ for (let f = 6400; f <= 17800; f += 100) if (used.every(u => Math.abs(u - f) >= 300)) return f;
+ return 6000 + Math.round(Math.random() * 11800);
+}
+
+/* ---------- the dial window: a faceplate for each band that drops away as the next one rises, cash-register style ---------- */
+const measure = (() => { let c = null; try { c = document.createElement('canvas').getContext('2d'); } catch(e){} return (t, fs) => { if (!c) return t.length * fs * .56; c.font = `700 ${fs}px 'Josefin Sans', sans-serif`; return c.measureText(t).width; }; })();
+function dialGeom(W){ const L = Math.max(26, W * .07), R = L; return {L, R, X: p => L + p * (W - L - R)}; }
+$('plates').innerHTML = ORDER.map(b => `<svg class="fp" data-b="${b}" aria-hidden="true"></svg>`).join('');
+function drawDial(){
+ const box = $('plates'), W = box.clientWidth || 600, H = box.clientHeight || 230, {L, R, X} = dialGeom(W);
+ const fs = W < 520 ? 11.5 : 13, yb = H * .5;
+ const SCALE = {LW: {step: 10, major: 50, unit: 'KILOCYCLES', name: 'LONG WAVE'}, MW: {step: 50, major: 200, unit: 'KILOCYCLES', name: 'MEDIUM WAVE'}, AM: {step: 50, major: 200, unit: 'KILOCYCLES', name: 'UNITED STATES SPORTS'}, SW: {step: 500, major: 2000, unit: 'MEGACYCLES', name: 'SHORT WAVE'}, FM: {step: 100, major: 1000, unit: 'MEGACYCLES', name: 'COLLEGE & PUBLIC RADIO'}};
+ box.querySelectorAll('.fp').forEach(svg => {
+  const b = svg.dataset.b, B = BANDS[b], S = SCALE[b];
+  let s = `<line x1="${L}" y1="${yb}" x2="${W - R}" y2="${yb}"/>`;
+  for (let k = Math.ceil(B.lo / S.step) * S.step; k <= B.hi; k += S.step) {
+   const mj = k % S.major === 0, x1 = X((k - B.lo) / (B.hi - B.lo)).toFixed(1);
+   s += `<line class="${mj ? 'mj' : ''}" x1="${x1}" y1="${yb}" x2="${x1}" y2="${(yb + (mj ? 9 : 5)).toFixed(1)}"/>`;
+   if (mj) s += `<text x="${x1}" y="${(yb + 21).toFixed(1)}">${b === 'SW' || b === 'FM' ? k / 1000 : k}</text>`;
+  }
+  s += `<text class="cap" x="${W / 2}" y="${(H - 14).toFixed(1)}"><tspan class="bl">${b}</tspan>  ${S.name} · ${S.unit}</text>`;
+  /* station names zig-zag above and below the line, kept clear of each other and of the window's edges */
+  const ys = [yb - 11, yb + 22 + fs + 6, yb - 11 - fs - 5, yb + 22 + 2 * fs + 11], last = [-1e9, -1e9, -1e9, -1e9];
+  let m = '', n = 0;
+  stations.filter(t => t.band === b && t.khz).sort((p, q) => p.khz - q.khz).forEach(t => {
+   const name = t.short || shortName(t.name), w = measure(name, fs), xx = X(xOf(b, t.khz));
+   const left = Math.min(Math.max(xx - w / 2, L - 6), W - R + 6 - w);
+   const pref = n++ % 2 ? [1, 0, 3, 2] : [0, 1, 2, 3];
+   let tier = pref.find(i => left > last[i] + 8);
+   if (tier === undefined) tier = [0, 1, 2, 3].reduce((a, i) => last[i] < last[a] ? i : a, 0);
+   last[tier] = left + w;
+   const below = tier === 1 || tier === 3, y = ys[tier], y1 = below ? yb : y + 3, y2 = below ? y - fs + 1 : yb;
+   m += `<g data-url="${esc(t.url)}"><rect x="${(xx - .75).toFixed(1)}" y="${Math.min(y1, y2).toFixed(1)}" width="1.5" height="${Math.max(1, Math.abs(y2 - y1)).toFixed(1)}"/><circle cx="${xx.toFixed(1)}" cy="${yb}" r="2.8"/><text x="${left.toFixed(1)}" y="${y.toFixed(1)}" style="font-size:${fs}px">${esc(name)}</text></g>`;
+  });
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.innerHTML = `<g class="scale">${s}</g><g class="marks">${m}</g>`;
+ });
+ showPlate(false);
+ placeNeedle();
+}
+let shownPlate = null;
+function showPlate(animate){
+ if (shownPlate === band && animate) return;
+ $('plates').querySelectorAll('.fp').forEach(p => { p.classList.toggle('up', p.dataset.b === band); p.classList.toggle('still', !animate); });
+ shownPlate = band;
+}
+function shortName(n){ const w = String(n).replace(/^(radio|rádio|the)\s+/i, '').split(/\s+/); return w.slice(0, 2).join(' ').slice(0, 14); }
+function placeNeedle(){
+ const d = $('dial'), W = d.clientWidth || 600;
+ $('needle').style.left = dialGeom(W).X(x) + 'px';
+}
+$('plates').addEventListener('click', e => { const g = e.target.closest('g[data-url]'); if (g) { const s = stations.find(t => t.url === g.dataset.url); if (s) jump(s); } });
+
+/* ---------- audio: the stream plus a little static between stations ---------- */
+let ctx, noiseGain, bp;
+function startNoise(){
+ if (ctx) { ctx.resume(); return; }
+ const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+ ctx = new AC();
+ const buf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate), d = buf.getChannelData(0);
+ for (let i = 0; i < d.length; i++) d[i] = (Math.random()*2 - 1) * (Math.random() < .002 ? 3 : 1);
+ const src = ctx.createBufferSource(); src.buffer = buf; src.loop = true;
+ bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1800; bp.Q.value = .7;
+ noiseGain = ctx.createGain(); noiseGain.gain.value = 0;
+ src.connect(bp).connect(noiseGain).connect(ctx.destination); src.start();
+}
+function silentWav(){
+ const b = new Uint8Array(44 + 800), v = new DataView(b.buffer), w = (o, s) => [...s].forEach((c,i) => b[o+i] = c.charCodeAt(0));
+ w(0,'RIFF'); v.setUint32(4, 36+800, true); w(8,'WAVEfmt '); v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,1,true);
+ v.setUint32(24,8000,true); v.setUint32(28,8000,true); v.setUint16(32,1,true); v.setUint16(34,8,true); w(36,'data'); v.setUint32(40,800,true); b.fill(128,44);
+ return URL.createObjectURL(new Blob([b], {type:'audio/wav'}));
+}
+/* HLS streams (.m3u8) play natively on iPad, iPhone and newer Chrome; elsewhere hls.js is fetched once */
+let hlsLib = null;
+function loadHls(){
+ if (hlsLib) return hlsLib;
+ hlsLib = new Promise((ok, bad) => { const sc = document.createElement('script'); sc.src = 'https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js'; sc.onload = () => ok(window.Hls); sc.onerror = bad; document.head.appendChild(sc); });
+ return hlsLib;
+}
+async function setSource(url){
+ if (hls) { try { hls.destroy(); } catch(e){} hls = null; }
+ const isHls = /\.m3u8(\?|$)/i.test(url);
+ if (!isHls || au.canPlayType('application/vnd.apple.mpegurl')) { au.src = url; return; }
+ try {
+  const Hls = await loadHls();
+  if (Hls && Hls.isSupported()) { hls = new Hls(); hls.loadSource(url); hls.attachMedia(au); return; }
+ } catch(e){}
+ au.src = url;
+}
+function nowSrc(){ return hls ? hls.url : au.src; }
+
+function nearest(){
+ let best = null, d = 1;
+ for (const s of stations) if (s.band === band && s.khz) { const dd = Math.abs(xOf(band, s.khz) - x); if (dd < d) { d = dd; best = s; } }
+ return {s: best, d};
+}
+function signal(){ const n = nearest(); return {s: n.s, sig: n.s ? Math.max(0, 1 - n.d / (LOCK * 2.5)) : 0}; }
+
+/* signal meter: S-units round an arc, the needle rides the signal with a little flutter */
+(function(){
+ const m = $('meter'), cx = 48, cy = 52, R = 38; let t = '';
+ for (let i = 0; i <= 12; i++) {
+  const a = (-60 + i * 120 / 12) * Math.PI / 180, mj = i % 2 === 0, red = i > 9, r1 = R - (mj ? 7 : 4);
+  t += `<line class="tk${mj ? ' mj' : ''}${red ? ' rz' : ''}" x1="${(cx + r1 * Math.sin(a)).toFixed(1)}" y1="${(cy - r1 * Math.cos(a)).toFixed(1)}" x2="${(cx + R * Math.sin(a)).toFixed(1)}" y2="${(cy - R * Math.cos(a)).toFixed(1)}"/>`;
+  if (mj && i < 12) t += `<text${red || i === 10 ? ' class="rz"' : ''} x="${(cx + (R - 12) * Math.sin(a)).toFixed(1)}" y="${(cy - (R - 12) * Math.cos(a) + 2.5).toFixed(1)}">${['1','3','5','7','9','+'][i / 2]}</text>`;
+ }
+ t += `<text class="lb" x="48" y="46">SIGNAL</text><g transform="translate(48 52)"><g id="mneedle"><path class="ndr" d="M0 2V-25"/><path class="nd" d="M0 -33L-3 -24.5Q0 -26 3 -24.5Z"/></g><circle class="hb" r="4"/><circle class="hb2" r="1.3"/></g>`;
+ m.innerHTML = t;
+})();
+let meterBase = 0;
+/* how hard each band swings the needle when dead on a station: long wave runs deep and strong, just kissing the red,
+   FM is a strong local signal, medium wave sits mid-scale, US AM a little lower, short wave comes in thin and fading */
+const PEAK = {LW:.8, FM:.72, MW:.58, AM:.5, SW:.4}, FLUTTER = {LW:.04, FM:.03, MW:.05, AM:.05, SW:.11};
+function spread(s){ let h = 0; for (const ch of (s.name || '')) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return (h % 9 - 6) / 100; } // each station a touch different
+function drawMeter(){ const j = on && meterBase > .04 ? (Math.random() - .5) * (FLUTTER[band] || .05) : 0, v = Math.max(0, Math.min(.81, meterBase + j)); swing(-60 + 120 * v); }
+/* the pointer swings on its pivot by the SVG's own rotate, eased a little past and back like a damped movement */
+let mAng = -60, mFrom = -60, mTo = -60, mT0 = 0, mRaf = 0;
+function swing(to){
+ mFrom = mAng; mTo = to; mT0 = performance.now();
+ if (!mRaf) mRaf = requestAnimationFrame(function step(now){
+  const k = Math.min(1, (now - mT0) / 450), e = 1 + 2.2 * Math.pow(k - 1, 3) + 1.2 * Math.pow(k - 1, 2);
+  mAng = Math.max(-60, Math.min(38.5, mFrom + (mTo - mFrom) * e)); // never swings into the red
+  $('mneedle').setAttribute('transform', `rotate(${mAng.toFixed(2)})`);
+  mRaf = k < 1 ? requestAnimationFrame(step) : 0;
+ });
+}
+setInterval(drawMeter, 650);
+function placeSpeed(){
+ // measured in the set's own units, so the bars land right at any zoom
+ const radio = $('radio'), face = document.querySelector('.face'), k = $('tune');
+ const Rt = document.querySelector('.speed.r');
+ if (k.offsetWidth) { Rt.style.width = Math.max(0, radio.clientWidth - (face.offsetLeft + k.offsetLeft + k.offsetWidth) - 9) + 'px'; Rt.style.top = (face.offsetTop + k.offsetTop + k.offsetHeight / 2 - 8) + 'px'; Rt.style.bottom = 'auto'; }
+}
+/* Tablet draws the very same set, only bigger: the whole radio is zoomed to fit the screen */
+const WIDE = '(min-width:1100px),(min-width:900px) and (orientation:landscape)';
+function setZoom(){
+ const set = document.querySelector('.set'); let z = 1, snug = false;
+ if (document.body.classList.contains('cabinet')) {
+  const wide = window.matchMedia && matchMedia(WIDE).matches, vw = document.documentElement.clientWidth || innerWidth;
+  const fit = (wide ? vw - 444 : vw - 32) / 560;
+  z = Math.max(1.2, Math.min(wide ? 1.3 : 1.45, fit));
+  snug = fit < 1.2;
+ }
+ document.body.classList.toggle('snug', snug);
+ set.style.zoom = z === 1 ? '' : z.toFixed(3);
+ document.documentElement.style.setProperty('--z', z.toFixed(3));
+ document.documentElement.style.setProperty('--setw', Math.round(560 * z) + 'px');
+}
+addEventListener('resize', () => { setZoom(); drawDial(); drawCord(); placeSpeed(); });
+function update(fromGesture){
+ if (!isFinite(x)) x = .5;
+ const {s, sig} = signal();
+ if (noiseGain) noiseGain.gain.setTargetAtTime(on ? (1 - sig) * .16 : 0, ctx.currentTime, .05);
+ if (bp && on) bp.frequency.setTargetAtTime(900 + x * 2600, ctx.currentTime, .1);
+ try { au.volume = Math.max(0, Math.min(1, sig)); } catch(e){}
+ meterBase = on ? .05 + (s ? Math.max(0, Math.min(.81, (PEAK[band] || .55) + spread(s)) - .05) * sig : 0) : 0; drawMeter();
+ const locked = on && s && sig > .55 ? s : null;
+ if (locked !== current) {
+  current = locked; $('msg').textContent = '';
+  clearTimeout(settle);
+  $('radio').classList.toggle('locked', !!locked);
+  if (locked) { if (fromGesture) tuneTo(locked); else settle = setTimeout(() => tuneTo(locked), 250); }
+  else { au.pause(); }
+  showStation();
+  markList();
+ }
+ if (!current) $('sub').textContent = on ? fmt(band, khzAt(band, x)) + ' · between stations' : 'Turn the big knob to tune';
+ store.set(STATE, {band, x});
+}
+async function tuneTo(s){
+ if (!on || current !== s) return;
+ $('now').innerHTML = '<i class="rcv">Receiving </i>' + esc(s.name); fitReadout();
+ if (PREVIEW) { $('msg').textContent = 'Sound plays in the full build.'; return; }
+ if (norm(nowSrc()) !== norm(s.url)) await setSource(s.url);
+ if (current !== s) return;
+ au.muted = false;
+ au.play().catch(() => { $('msg').textContent = 'Toggle on again to start the sound.'; });
+ if ('mediaSession' in navigator) try { navigator.mediaSession.metadata = new MediaMetadata({title: s.name, artist: 'The Sports Transceiver', album: (s.country || '') + ' · ' + fmt(s.band, s.khz)}); } catch(e){}
+}
+au.addEventListener('error', () => { if (current) $('msg').textContent = 'No signal from ' + current.name + ' just now.'; });
+au.addEventListener('playing', () => { $('msg').textContent = ''; });
+
+/* the readout, with the flag tumbler on its right */
+let flagCodes = [];
+function drawTumbler(){
+ flagCodes = [...new Set(stations.map(codeOf).filter(Boolean))];
+ $('tstrip').innerHTML = '<i></i>' + flagCodes.map(c => `<i>${flagOf(c)}</i>`).join('') + '<i class="unk">?</i>';
+ spinTumbler();
+}
+function spinTumbler(){
+ const s = current, c = s ? codeOf(s) : '', i = !s ? 0 : c ? flagCodes.indexOf(c) + 1 : flagCodes.length + 1;
+ $('tstrip').style.transform = `translateY(${(-i * 100 / (flagCodes.length + 2)).toFixed(3)}%)`;
+}
+function showStation(){
+ const s = current;
+ if (!on) { $('now').textContent = 'Toggle on to listen'; }
+ else if (!s) { $('now').textContent = 'Searching the band…'; }
+ else {
+  $('now').innerHTML = '<i class="rcv">Receiving </i>' + esc(s.name);
+  $('sub').textContent = [fmt(s.band, +s.khz), s.country, s.genre].filter(Boolean).join(' · ');
+ }
+ fitReadout(); spinTumbler();
+}
+/* a name that runs to two lines leaves two lines for the rest, so the box never grows */
+function fitReadout(){ const b = $('now'); $('readout').classList.remove('two'); $('readout').classList.toggle('two', b.offsetHeight > 26); }
+
+/* ---------- the knob ---------- */
+function knob(el, onTurn){
+ let last = null;
+ const ang = e => { const r = el.getBoundingClientRect(); return Math.atan2(e.clientY - (r.top + r.height/2), e.clientX - (r.left + r.width/2)) * 180 / Math.PI; };
+ el.addEventListener('pointerdown', e => { el.setPointerCapture(e.pointerId); last = ang(e); e.preventDefault(); });
+ el.addEventListener('pointermove', e => { if (last === null) return; const a = ang(e); let d = a - last; if (d > 180) d -= 360; if (d < -180) d += 360; last = a; onTurn(d, false); });
+ const end = () => { if (last !== null) { last = null; onTurn(0, true, true); } };
+ el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+ el.addEventListener('wheel', e => { e.preventDefault(); onTurn(Math.max(-4, Math.min(4, e.deltaY / 25)), true); }, {passive:false});
+ el.addEventListener('keydown', e => { const k = {ArrowRight:3,ArrowUp:3,ArrowLeft:-3,ArrowDown:-3}[e.key]; if (k) { e.preventDefault(); onTurn(k, true); } });
+}
+const tuneEl = $('tune');
+function setKnob(){ tuneEl.style.transform = `rotate(${knobAngle}deg)`; tuneEl.setAttribute('aria-valuenow', Math.round(x * 1000)); tuneEl.setAttribute('aria-valuetext', fmt(band, khzAt(band, x))); }
+/* like a set whose tuning is a touch worn: the knob drags a little as it passes a station, and let go near one it settles on it */
+const CAPTURE = LOCK * 2.2;
+function turn(dx){
+ const n = nearest(); if (n.s && n.d < LOCK * .6) dx *= .45; // the soft detent
+ const nx = Math.min(1, Math.max(0, x + dx)); knobAngle += (nx - x) * 1080; x = nx;
+ setKnob(); placeNeedle();
+}
+let snapping = 0;
+function settleOn(){
+ const n = nearest(); if (!n.s || n.d >= CAPTURE || !on) return update(true);
+ const from = x, to = xOf(band, n.s.khz), t0 = performance.now(), id = ++snapping;
+ const step = now => { if (id !== snapping) return; const k = Math.min(1, (now - t0) / 260), e = 1 - Math.pow(1 - k, 3), nx = from + (to - from) * e;
+  knobAngle += (nx - x) * 1080; x = nx; setKnob(); placeNeedle(); update(k === 1); if (k < 1) requestAnimationFrame(step); };
+ requestAnimationFrame(step);
+}
+knob(tuneEl, (d, done, release) => {
+ snapping++; turn(d / 1080);
+ if (release) settleOn(); else update(done);
+});
+/* dragging across the dial window tunes too */
+{
+ const dial = $('dial'); let px = null;
+ dial.addEventListener('pointerdown', e => { if (e.target.closest('g[data-url]')) return; dial.setPointerCapture(e.pointerId); px = e.clientX; });
+ dial.addEventListener('pointermove', e => { if (px === null) return; const dx = e.clientX - px; px = e.clientX; const W = dial.clientWidth * .86; snapping++; turn(dx / W); update(false); });
+ const end = () => { if (px !== null) { px = null; settleOn(); } };
+ dial.addEventListener('pointerup', end); dial.addEventListener('pointercancel', end);
+}
+
+/* ---------- power and band ---------- */
+function setPower(v){
+ on = v;
+ $('radio').classList.toggle('on', on);
+ $('power').setAttribute('aria-checked', on);
+ if (on) {
+  startNoise();
+  if (!PREVIEW) { au.muted = true; au.src = silentWav(); au.play().catch(() => {}); }
+ } else { au.pause(); if (noiseGain) noiseGain.gain.setTargetAtTime(0, ctx.currentTime, .05); $('msg').textContent = ''; }
+ current = null; update(true); showStation(); markList();
+}
+$('power').addEventListener('click', () => setPower(!on));
+function setBandUI(){ document.querySelectorAll('#bands button').forEach(b => { b.setAttribute('aria-checked', b.dataset.b === band); b.tabIndex = b.dataset.b === band ? 0 : -1; }); }
+function pickBand(b){ if (b === band || !ORDER.includes(b)) return; band = b; setBandUI(); showPlate(true); placeNeedle(); update(true); }
+document.querySelectorAll('#bands button').forEach(b => {
+ b.addEventListener('click', () => pickBand(b.dataset.b));
+ b.addEventListener('keydown', e => {
+  const d = {ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key]; if (!d) return;
+  e.preventDefault(); const n = ORDER[(ORDER.indexOf(band) + d + ORDER.length) % ORDER.length]; pickBand(n); document.querySelector(`#bands button[data-b="${n}"]`).focus();
+ });
+});
+
+/* the tweed hatch drops away to show the add-a-frequency bay, and closes again after Transmit */
+const bay = $('bay'), hatchBtn = $('hatch'), formEl = $('f');
+function setHatch(open){
+ bay.classList.toggle('open', open);
+ bay.style.height = open ? formEl.scrollHeight + 'px' : '';
+ hatchBtn.setAttribute('aria-expanded', open);
+ formEl.querySelectorAll('input,button').forEach(el => el.tabIndex = open ? 0 : -1);
+ hatchBtn.tabIndex = open ? -1 : 0;
+ if (open) setTimeout(() => $('url').focus(), 350);
+}
+hatchBtn.addEventListener('click', () => setHatch(true));
+$('shut').addEventListener('click', () => { setHatch(false); hatchBtn.focus({preventScroll: true}); });
+formEl.addEventListener('keydown', e => { if (e.key === 'Escape') { setHatch(false); hatchBtn.focus(); } });
+addEventListener('resize', () => { if (bay.classList.contains('open')) bay.style.height = formEl.scrollHeight + 'px'; });
+
+/* jump straight to a station: used by the log, the dial marks and new frequencies */
+function jump(s){
+ if (!on) setPower(true);
+ const was = x; band = s.band || 'SW'; x = xOf(band, s.khz); knobAngle += (x - was) * 1080;
+ setBandUI(); setKnob(); showPlate(true); placeNeedle(); update(true);
+}
+
+/* ---------- log ---------- */
+function drawList(){
+ $('list').innerHTML = stations.map((s, i) => { const c = codeOf(s); return `<li><button type="button" data-i="${i}"><span class="fl" aria-hidden="true">${c ? flagOf(c) : '&#x1F3F3;'}</span><span class="nm">${esc(s.name)}</span><span class="fq">${esc(s.band)} ${esc(fmt(s.band, +s.khz))}</span><small>${[s.country, s.genre].filter(Boolean).map(esc).join(' · ')}${s.country || s.genre ? ' · ' : ''}${esc(s.url)}${s.discovered ? ' · logged ' + esc(s.discovered) : ''}</small></button></li>`; }).join('');
+ markList();
+}
+function markList(){ $('list').querySelectorAll('button').forEach(b => b.setAttribute('aria-current', stations[b.dataset.i] === current)); }
+$('list').addEventListener('click', e => { const b = e.target.closest('button'); if (b) jump(stations[b.dataset.i]); });
+/* press and hold (or right-click) a log entry to remove that station from this device's log; a plain tap still tunes */
+{
+ const menu = $('logmenu'); let lp = null, target = null, hush = 0;
+ const cancel = () => { if (lp) { clearTimeout(lp.t); lp = null; } };
+ const close = () => { menu.hidden = true; target = null; };
+ const open = b => {
+  const s = stations[b.dataset.i]; if (!s) return;
+  target = s; hush = Date.now() + 700;
+  $('logmenuq').textContent = 'Remove ' + s.name + ' from your log on this device?';
+  menu.hidden = false;
+  const li = b.parentNode;
+  menu.style.top = Math.max(0, li.offsetTop + li.offsetHeight / 2 - menu.offsetHeight / 2) + 'px';
+  $('logkeep').focus({preventScroll: true});
+ };
+ $('list').addEventListener('pointerdown', e => {
+  const b = e.target.closest('li button');
+  if (!b || !e.isPrimary || (e.pointerType === 'mouse' && e.button !== 0)) return;
+  cancel(); lp = {x: e.clientX, y: e.clientY, t: setTimeout(() => { lp = null; open(b); }, 550)};
+ });
+ $('list').addEventListener('pointermove', e => { if (lp && Math.hypot(e.clientX - lp.x, e.clientY - lp.y) > 10) cancel(); });
+ ['pointerup', 'pointercancel', 'pointerleave'].forEach(n => $('list').addEventListener(n, cancel));
+ $('list').addEventListener('contextmenu', e => { const b = e.target.closest('li button'); if (!b) return; e.preventDefault(); cancel(); open(b); });
+ $('list').addEventListener('click', e => { if (Date.now() < hush) { e.stopImmediatePropagation(); e.preventDefault(); } }, true);
+ $('logkeep').addEventListener('click', close);
+ $('logdel').addEventListener('click', () => {
+  if (!target) { close(); return; }
+  const g = gone(); g.add(norm(target.url)); store.set(GONE, [...g]);
+  const n = target.name; close(); adopt(rawList);
+  $('msg').textContent = n + ' removed from this device\u2019s log.';
+ });
+ $('restore').addEventListener('click', () => { store.set(GONE, []); adopt(rawList); $('msg').textContent = 'Removed stations are back in the log.'; });
+ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) close(); });
+}
+
+/* ---------- add a frequency: sports stations only ---------- */
+$('f').addEventListener('submit', async e => {
+ e.preventDefault();
+ let url = $('url').value.trim(), name = $('name').value.trim(), country = $('country').value.trim();
+ if (!/^https:\/\//i.test(url)) { $('msg').textContent = 'The frequency URL must start with https://'; return; }
+ if (!on) setPower(true);
+ if (/\.(pls|m3u|asx)(\?|$)/i.test(url)) {
+  if (!run) { $('msg').textContent = 'That is a playlist file: paste the stream link inside it.'; return; }
+  try { url = await api.resolve(url); } catch(err) { $('msg').textContent = 'Couldn\u2019t read that playlist.'; return; }
+ }
+ let s = stations.find(t => norm(t.url) === norm(url));
+ if (s) { $('msg').textContent = s.name + ' is already in the log.'; jump(s); return; }
+ $('msg').textContent = 'Checking the directory…';
+ const f = await Promise.race([api.country(url, name).catch(() => ({})), new Promise(r => setTimeout(() => r({}), 7000))]);
+ const tags = (f && f.genre) || '';
+ if (tags && !SPORTY.test(tags + ' ' + name)) { $('msg').textContent = 'The station directory doesn\u2019t list that one as sport, so it stays off the log.'; return; }
+ let host = 'Unknown station'; try { host = new URL(url).hostname.replace(/^www\./,''); } catch(err){}
+ s = {name: name || host, url, band: 'SW', khz: freeSlot(), discovered: today(), notes: tags ? 'Discovered on the dial' : 'Discovered on the dial; not in the station directory', country: country || f.country || '', code: country ? '' : (f.code || ''), genre: tags ? tags.split(',').filter(t => SPORTY.test(t)).slice(0, 3).join(', ') || 'Sports' : 'Sports'};
+ if (f.source && !country) s.notes += '; country from ' + f.source;
+ $('url').value = ''; $('name').value = ''; $('country').value = ''; setHatch(false);
+ unremove(url); stations.push(s); drawDial(); drawList(); drawTumbler(); jump(s);
+ try { adopt(await api.add(s)); $('msg').textContent = 'Pencilled in at ' + fmt('SW', s.khz) + ' and logged.'; }
+ catch(err) { $('msg').textContent = 'Playing, but the log didn\u2019t save.'; }
+});
+
+$('copy').addEventListener('click', async () => {
+ const rows = stations.map(s => [s.name, s.url, s.band, s.khz, s.discovered, s.notes, s.country, s.genre, codeOf(s)].join('\t')).join('\n');
+ try { await navigator.clipboard.writeText(rows); $('msg').textContent = 'Log rows copied for the sheet.'; }
+ catch(e) { $('msg').textContent = 'Copying was blocked here.'; }
+});
+async function load(){
+ try { adopt(await api.list()); } catch(e) { $('msg').textContent = 'Couldn\u2019t read the log; built-ins only.'; adopt(SEED.slice()); }
+}
+/* stations whose own terms bar outside players or links to their streams: kept off the log, even from an older saved log */
+const WITHDRAWN = new Set(["https://playerservices.streamtheworld.com/api/livestream-redirect/la_red_am910aac_sc", "https://piccpndali.v.myalicdn.com/audio/cctv5_2.m3u8", "https://playerservices.streamtheworld.com/api/livestream-redirect/knbramaac_sc", "https://stream.revma.ihrhls.com/zc7559/hls.m3u8", "https://sjsharks.streamguys1.com/sharks-player"]);
+/* swap in a fresh list without retuning the station that is playing */
+function adopt(list){
+ const u = current && current.url;
+ rawList = list; const g = gone();
+ const have = new Set(list.map(t => norm(t.url)));
+ const seedBy = new Map(SEED.map(t => [norm(t.url), t]));
+ stations = list.concat(SEED.filter(t => !have.has(norm(t.url)))).filter(s => !g.has(norm(s.url)) && !WITHDRAWN.has(norm(s.url))).map(s => { const sd = seedBy.get(norm(s.url)); return {...s, khz: +(sd ? sd.khz : s.khz) || 0, band: (sd && sd.band) || s.band || 'SW'}; });
+ $('restore').hidden = !g.size;
+ current = u ? stations.find(t => norm(t.url) === norm(u)) || null : null;
+ drawDial(); drawList(); drawTumbler(); showStation(); update(false);
+}
+$('reload').addEventListener('click', load);
+$('mode').textContent = run ? 'Station log: your Google Sheet.' : 'Station log: kept in this browser. Use Copy log rows to move new stations into the sheet.';
+
+/* ---------- the twisted-pair wire from the jack down to a single 1960s earbud ---------- */
+const BUD = `<defs><radialGradient id="budg" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#fff8e6"/><stop offset=".55" stop-color="#e7d3a6"/><stop offset="1" stop-color="#a88a55"/></radialGradient>
+ <radialGradient id="grill" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#6b5535"/><stop offset="1" stop-color="#2e2214"/></radialGradient></defs>
+ <rect x="-8" y="-54" width="16" height="30" rx="6" fill="url(#budg)" stroke="#8c7244"/>
+ <rect x="-5" y="-58" width="10" height="8" rx="3" fill="#cdb985" stroke="#8c7244"/>
+ <ellipse cx="0" cy="0" rx="30" ry="28" fill="url(#budg)" stroke="#8c7244" stroke-width="1.5"/>
+ <ellipse cx="0" cy="4" rx="16" ry="14" fill="url(#grill)"/>
+ <g fill="#c9b07a">${[[-5,-1],[0,-3],[5,-1],[-8,4],[-3,3],[3,3],[8,5],[-5,9],[1,9],[6,10]].map(([a,b]) => `<circle cx="${a}" cy="${b}" r="1.6"/>`).join('')}</g>
+ <path d="M-19 -12 Q0 -24 19 -12" stroke="#fff" stroke-opacity=".65" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+function drawCord(){
+ const svg = $('cordsvg'), W = svg.clientWidth || 600, H = svg.clientHeight || 172;
+ const sx = W - 56 - 11, rx = 64, ry = 19, cx = Math.max(rx + 120, sx - 52), cy = 40;
+ // twisted pair along any list of points
+ const twist = (pts, ph, amp = 2.2, f = 1.15) => { const N = pts.length - 1; return pts.map(([px, py], i) => { const [nx, ny] = pts[Math.min(N, i + 1)], [qx, qy] = pts[Math.max(0, i - 1)], dx = nx - qx, dy = ny - qy, L = Math.hypot(dx, dy) || 1, o = amp * Math.sin(i * f + ph); return (i ? 'L' : 'M') + (px - dy / L * o).toFixed(1) + ' ' + (py + dx / L * o).toFixed(1); }).join(''); };
+ const pair = (pts, amp, f) => `<path class="w1" d="${twist(pts, 0, amp, f)}"/><path class="w2" d="${twist(pts, Math.PI, amp, f)}"/>`;
+ const bez = C => [...Array(61)].map((_, i) => { const t = i / 60, w = [(1 - t) ** 3, 3 * (1 - t) ** 2 * t, 3 * (1 - t) * t * t, t ** 3]; return [0, 1].map(j => w.reduce((a, v, n) => a + v * C[n][j], 0)); });
+ const oval = (x, y, a, b, rot, from = 0, to = 2 * Math.PI, n = 120) => [...Array(n + 1)].map((_, i) => { const t = from + (to - from) * i / n, c = Math.cos(rot), s = Math.sin(rot), u = a * Math.cos(t), v = b * Math.sin(t); return [x + u * c - v * s, y + u * s + v * c]; });
+ // the cord drops from the jack into a neat oval coil, wound as if round three fingers
+ let g = pair(bez([[sx, 0], [sx, 14], [cx + rx + 4, cy - 30], [cx + rx - 2, cy - 2]]));
+ [[0, 0, 0, -.03], [-2, 2, -6, .025], [2, -1, -12, -.02], [-1, 1, -18, .03]].forEach(([dx, dy, dr, rot]) => { g += pair(oval(cx + dx, cy + dy, rx + dr, ry + dr * .35, rot, 0, 2 * Math.PI, 160), 1.1, .7); });
+ // a few turns cinched round the middle, seen from the front
+ g += '<g class="cinch">';
+ for (let k = -3; k <= 3; k++) g += pair(oval(cx + k * 4.6, cy, 3.2, ry + 5, 0, -Math.PI / 2, Math.PI / 2, 24), .9, 1.4);
+ g += '</g>';
+ // the tail and the earbud hang just below the coil
+ const bx = cx + 26, by = cy + ry + 66, rot = 18 * Math.PI / 180, ex = bx + 58 * Math.sin(rot), ey = by - 58 * Math.cos(rot);
+ g += pair(bez([[cx + 8, cy + ry + 4], [cx + 8, cy + ry + 22], [ex - 6, ey - 16], [ex, ey]]));
+ svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+ svg.innerHTML = `${g}<g transform="translate(${bx} ${by}) rotate(18)">${BUD}</g>`;
+}
+
+/* optics: picked from the screen, overridden by the switch, remembered on this device */
+const VIEWS = ['pocket','cabinet','eink'];
+function setOptics(o){
+ if (!VIEWS.includes(o)) o = 'cabinet';
+ VIEWS.forEach(v => document.body.classList.toggle(v, v === o));
+ document.querySelector('#optics .slot').style.transform = `translateX(${VIEWS.indexOf(o) * 100}%)`;
+ document.querySelectorAll('#optics button').forEach(b => { b.setAttribute('aria-checked', b.dataset.o === o); b.tabIndex = b.dataset.o === o ? 0 : -1; });
+ setZoom();
+ requestAnimationFrame(() => { drawDial(); drawCord(); placeSpeed(); });
+}
+document.querySelectorAll('#optics button').forEach(b => {
+ b.addEventListener('click', () => { store.set('sportstx.optics', b.dataset.o); setOptics(b.dataset.o); });
+ b.addEventListener('keydown', e => {
+  const d = {ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key]; if (!d) return;
+  e.preventDefault(); const o = VIEWS[(VIEWS.indexOf(b.dataset.o) + d + 3) % 3];
+  store.set('sportstx.optics', o); setOptics(o); document.querySelector(`#optics button[data-o="${o}"]`).focus();
+ });
+});
+const slowScreen = !!(window.matchMedia && (matchMedia('(update: slow)').matches || matchMedia('(monochrome)').matches));
+setOptics(store.get('sportstx.optics', slowScreen ? 'eink' : innerWidth >= 700 ? 'cabinet' : 'pocket'));
+
+const ro = new ResizeObserver(() => { drawDial(); drawCord(); placeSpeed(); });
+ro.observe($('dial')); ro.observe($('cordsvg'));
+if (document.fonts) document.fonts.ready.then(drawDial);
+setBandUI(); setKnob(); drawCord(); load();
+}
+</script>
+</body>
+</html>
