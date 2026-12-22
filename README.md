@@ -20,6 +20,7 @@ Each was heard playing in a browser on 22 December 2026. Medium-wave and AM stat
 | Radio Parsifal | Pescara, Abruzzo, Italy | LW | Local pop radio near Teramo (not sport) |
 | ERA Sport | Greece | LW | Public sports radio |
 | Radio Marca | Spain | LW | Sports talk, football |
+| Radiožurnál Sport | Prague, Czechia | LW 270 | Český rozhlas all-sports station |
 | Rádio Gaúcha | Brazil | MW 600 | Football (Grêmio and Inter) and news |
 | Rádio Itatiaia | Brazil | MW 610 | Football, sports and news |
 | Radio Rivadavia | Argentina | MW | Football (La Oral Deportiva) and news |
