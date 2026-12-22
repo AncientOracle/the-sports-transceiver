@@ -614,7 +614,7 @@ async function tuneTo(s){
  if (current !== s) return;
  au.muted = false;
  au.play().catch(() => { $('msg').textContent = 'Toggle on again to start the sound.'; });
- if ('mediaSession' in navigator) try { navigator.mediaSession.metadata = new MediaMetadata({title: s.name, artist: 'The Sports Transceiver', album: (s.country || '') + ' · ' + fmt(s.band, s.khz)}); } catch(e){}
+ if ('mediaSession' in navigator) try { navigator.mediaSession.metadata = new MediaMetadata({title: s.name, artist: 'The Sports Transceiver', album: (s.country || '') + ' · ' + (s.freq || fmt(s.band, s.khz))}); } catch(e){}
 }
 au.addEventListener('error', () => { if (current) $('msg').textContent = 'No signal from ' + current.name + ' just now.'; });
 au.addEventListener('playing', () => { $('msg').textContent = ''; });
@@ -730,7 +730,7 @@ function jump(s){
 
 /* ---------- log ---------- */
 function drawList(){
- $('list').innerHTML = stations.map((s, i) => { const c = codeOf(s); return `<li><button type="button" data-i="${i}"><span class="fl" aria-hidden="true">${c ? flagOf(c) : '&#x1F3F3;'}</span><span class="nm">${esc(s.name)}</span><span class="fq">${esc(s.band)} ${esc(fmt(s.band, +s.khz))}</span><small>${[s.country, s.genre].filter(Boolean).map(esc).join(' · ')}${s.country || s.genre ? ' · ' : ''}${esc(s.url)}${s.discovered ? ' · logged ' + esc(s.discovered) : ''}</small></button></li>`; }).join('');
+ $('list').innerHTML = stations.map((s, i) => { const c = codeOf(s); return `<li><button type="button" data-i="${i}"><span class="fl" aria-hidden="true">${c ? flagOf(c) : '&#x1F3F3;'}</span><span class="nm">${esc(s.name)}</span><span class="fq">${esc(s.band)} ${esc(s.freq || fmt(s.band, +s.khz))}</span><small>${[s.country, s.genre].filter(Boolean).map(esc).join(' · ')}${s.country || s.genre ? ' · ' : ''}${esc(s.url)}${s.discovered ? ' · logged ' + esc(s.discovered) : ''}</small></button></li>`; }).join('');
  markList();
 }
 function markList(){ $('list').querySelectorAll('button').forEach(b => b.setAttribute('aria-current', stations[b.dataset.i] === current)); }
