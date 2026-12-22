@@ -323,7 +323,7 @@ body.eink .hint a,body.eink .log,body.eink .msg,body.eink .ver,body.eink .mode,b
   <div class="tools"><button type="button" id="copy">Copy log rows</button><button type="button" id="reload">Refresh log</button><button type="button" id="restore" hidden>Restore removed stations</button></div>
 
   <div class="mode" id="mode"></div>
-  <div class="ver">Edition of 22 December 2026, sixth printing. Receiving log carried over from The Aether Ear, ninth printing.</div>
+  <div class="ver">Edition of 22 December 2026, seventh printing. Receiving log carried over from The Aether Ear, ninth printing.</div>
  </section>
 
  <p class="foot">&copy; 2026 Cosmopolite. Vibe-coded with Claude. MIT licence. Stations belong to their broadcasters.</p>
@@ -355,7 +355,10 @@ const SEED = [
  {name:'Rádio Itatiaia',url:'https://8903.brasilstream.com.br/stream',band:'MW',khz:610,country:'Brazil',code:'BR',genre:'Football, sports and news'},
  {name:'630 CHED Edmonton',url:'https://corus.leanstream.co/CHEDAM-MP3',band:'MW',khz:630,country:'Canada',code:'CA',genre:'Sports talk, news, Oilers hockey'},
  {name:'ESPN LA 710',url:'https://live.amperwave.net/manifest/goodkarma-kspnamaac-hlsc.m3u8',band:'AM',khz:710,country:'California, United States',code:'US',genre:'Sports talk, Los Angeles teams'},
+ {name:'WOW 590 Omaha',short:'WOW',url:'https://us2.streamway.net/stream/wow',band:'AM',khz:590,country:'Nebraska, United States',code:'US',genre:'ESPN sports and Huskers talk'},
+ {name:'ABC Deportes 660',short:'ABC',url:'https://playerservices.streamtheworld.com/api/livestream-redirect/ABC_NOTICIAS_660AM.mp3',band:'AM',khz:660,country:'Monterrey, Mexico',code:'MX',genre:'Sports talk and football'},
  {name:'ESPN 1000 Chicago',url:'https://live.amperwave.net/direct/goodkarma-wmvpammp3-ibc1',band:'AM',khz:1000,country:'United States',code:'US',genre:'Sports talk, Chicago teams'},
+ {name:'Sports 1440 Edmonton',url:'https://newcap.leanstream.co/CKJRAM-MP3',band:'AM',khz:1440,country:'Alberta, Canada',code:'CA',genre:'Sports talk, Oilers hockey'},
  {name:'La 1030 AM',url:'https://playerservices.streamtheworld.com/api/livestream-redirect/XEQR_AM_SC',band:'MW',khz:1030,country:'Mexico',code:'MX',genre:'Sports and music'},
  {name:'Blu Radio Bogot\u00e1',short:'Blu Radio',url:'https://playerservices.streamtheworld.com/api/livestream-redirect/BLURADIO.mp3',band:'MW',khz:1350,country:'Colombia',code:'CO',genre:'Talk and sports, Bogot\u00e1'},
  {name:'Radio Marca',url:'https://playerservices.streamtheworld.com/api/livestream-redirect/RADIOMARCA_NACIONAL_SC',band:'LW',khz:249,country:'Spain',code:'ES',genre:'Sports talk, football'},
@@ -363,7 +366,6 @@ const SEED = [
  {name:'Sport Nation',url:'https://sen.streamguys1.com/SENZ-AAC/playlist.m3u8',band:'SW',khz:9895,country:'New Zealand',code:'NZ',genre:'Cricket and sports talk'},
  {name:'AIR News 24x7',url:'https://d3r9rhourdc02u.cloudfront.net/assets/radio/airdelhi01/air001_Auto.m3u8',band:'SW',khz:12425,country:'India',code:'IN',genre:'News with sports and cricket'},
  /* Africa: more sports stations, each heard playing on 22 Dec 2026 */
- {name:'Radio Mars',url:'https://radiomars.ice.infomaniak.ch/radiomars-128.mp3',band:'LW',khz:270,country:'Morocco',code:'MA',genre:'All-sports radio, football'},
  {name:'Radio C\u00f4te d\u2019Ivoire',short:'Radio CI',url:'https://play.radioking.io/radio-cote-divoire1',band:'SW',khz:7365,country:'C\u00f4te d\u2019Ivoire',code:'CI',genre:'National radio, news and sports in French'},
  {name:'Asempa FM',url:'https://mmg.streamguys1.com/AsempaFM-mp3',band:'SW',khz:8630,country:'Ghana',code:'GH',genre:'Sports, news and talk in Akan'},
  {name:'City FM Bamenda',short:'City FM',url:'https://stream.zeno.fm/5fvvyvybabetv',band:'SW',khz:13690,country:'Cameroon',code:'CM',genre:'News, sports and talk'},
@@ -441,7 +443,7 @@ $('plates').innerHTML = ORDER.map(b => `<svg class="fp" data-b="${b}" aria-hidde
 function drawDial(){
  const box = $('plates'), W = box.clientWidth || 600, H = box.clientHeight || 230, {L, R, X} = dialGeom(W);
  const fs = W < 520 ? 11.5 : 13, yb = H * .5;
- const SCALE = {LW: {step: 10, major: 50, unit: 'KILOCYCLES', name: 'LONG WAVE'}, MW: {step: 50, major: 200, unit: 'KILOCYCLES', name: 'MEDIUM WAVE'}, AM: {step: 50, major: 200, unit: 'KILOCYCLES', name: 'UNITED STATES SPORTS'}, SW: {step: 500, major: 2000, unit: 'MEGACYCLES', name: 'SHORT WAVE'}, FM: {step: 100, major: 1000, unit: 'MEGACYCLES', name: 'COLLEGE & PUBLIC RADIO'}};
+ const SCALE = {LW: {step: 10, major: 50, unit: 'KILOCYCLES', name: 'LONG WAVE'}, MW: {step: 50, major: 200, unit: 'KILOCYCLES', name: 'MEDIUM WAVE'}, AM: {step: 50, major: 200, unit: 'KILOCYCLES', name: 'NORTH AMERICAN SPORTS'}, SW: {step: 500, major: 2000, unit: 'MEGACYCLES', name: 'SHORT WAVE'}, FM: {step: 100, major: 1000, unit: 'MEGACYCLES', name: 'COLLEGE & PUBLIC RADIO'}};
  box.querySelectorAll('.fp').forEach(svg => {
   const b = svg.dataset.b, B = BANDS[b], S = SCALE[b];
   let s = `<line x1="${L}" y1="${yb}" x2="${W - R}" y2="${yb}"/>`;
@@ -796,7 +798,7 @@ async function load(){
  try { adopt(await api.list()); } catch(e) { $('msg').textContent = 'Couldn\u2019t read the log; built-ins only.'; adopt(SEED.slice()); }
 }
 /* stations whose own terms bar outside players or links to their streams: kept off the log, even from an older saved log */
-const WITHDRAWN = new Set(["https://playerservices.streamtheworld.com/api/livestream-redirect/la_red_am910aac_sc", "https://piccpndali.v.myalicdn.com/audio/cctv5_2.m3u8", "https://playerservices.streamtheworld.com/api/livestream-redirect/knbramaac_sc", "https://stream.revma.ihrhls.com/zc7559/hls.m3u8", "https://sjsharks.streamguys1.com/sharks-player"]);
+const WITHDRAWN = new Set(["https://radiomars.ice.infomaniak.ch/radiomars-128.mp3", "https://playerservices.streamtheworld.com/api/livestream-redirect/la_red_am910aac_sc", "https://piccpndali.v.myalicdn.com/audio/cctv5_2.m3u8", "https://playerservices.streamtheworld.com/api/livestream-redirect/knbramaac_sc", "https://stream.revma.ihrhls.com/zc7559/hls.m3u8", "https://sjsharks.streamguys1.com/sharks-player"]);
 /* swap in a fresh list without retuning the station that is playing */
 function adopt(list){
  const u = current && current.url;

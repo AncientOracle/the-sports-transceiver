@@ -20,7 +20,6 @@ Each was heard playing in a browser on 22 December 2026. Medium-wave and AM stat
 | Radio Parsifal | Pescara, Abruzzo, Italy | LW | Local pop radio near Teramo (not sport) |
 | ERA Sport | Greece | LW | Public sports radio |
 | Radio Marca | Spain | LW | Sports talk, football |
-| Radio Mars | Morocco | LW | All-sports radio, football |
 | Rádio Gaúcha | Brazil | MW 600 | Football (Grêmio and Inter) and news |
 | Rádio Itatiaia | Brazil | MW 610 | Football, sports and news |
 | Radio Rivadavia | Argentina | MW | Football (La Oral Deportiva) and news |
@@ -38,11 +37,11 @@ Each was heard playing in a browser on 22 December 2026. Medium-wave and AM stat
 | Radio Jambo | Kenya | SW | Sports, news and talk in Swahili |
 | East Africa Radio | Tanzania | SW | Football and sports talk in Swahili |
 
-The AM faceplate is for US sports stations: ESPN LA 710 and ESPN 1000 Chicago.
+The AM faceplate is for North American sports stations on their real AM frequencies: WOW 590 Omaha, ABC Deportes 660 Monterrey, ESPN LA 710, ESPN 1000 Chicago and Sports 1440 Edmonton.
 
 The FM faceplate holds US college and public radio, at their real frequencies where they broadcast: KCSN 88.5 Cal State Northridge, KSPC 88.7 Pomona College, WNYU 89.1 New York University, LAist 89.3, KCRW 89.9 Santa Monica College, KSFS San Francisco State, KANM Texas A&M, Radio K University of Minnesota, KCSB 91.9 UC Santa Barbara. These are the one exception to sports only.
 
-Stations belong to their broadcasters. The set only points your browser at each station's own public stream; nothing is relayed or recorded. A station whose own terms bar outside players or links to its stream is left off the log, and the set keeps it off even if an older saved log holds it. Streams can move or close; edit the `SEED` list in `index.html` to change them.
+Stations belong to their broadcasters. The set only points your browser at each station's own public stream; nothing is relayed or recorded. A station whose own terms bar outside players or links to its stream is left off the log, and so is any station from a US-sanctioned country, any state broadcaster of such a country, and any station with a record of hate speech, antisemitism or on-air bullying, and the set keeps it off even if an older saved log holds it. Streams can move or close; edit the `SEED` list in `index.html` to change them.
 
 ## Set it up
 
