@@ -323,7 +323,7 @@ body.eink .hint a,body.eink .log,body.eink .msg,body.eink .ver,body.eink .mode,b
   <div class="tools"><button type="button" id="copy">Copy log rows</button><button type="button" id="reload">Refresh log</button><button type="button" id="restore" hidden>Restore removed stations</button></div>
 
   <div class="mode" id="mode"></div>
-  <div class="ver">Edition of 22 December 2026, tenth printing. Receiving log carried over from The Aether Ear, ninth printing.</div>
+  <div class="ver">Edition of 23 December 2026, eleventh printing. Receiving log carried over from The Aether Ear, ninth printing.</div>
  </section>
 
  <p class="foot">&copy; 2026 Cosmopolite. Vibe-coded with Claude. MIT licence. Stations belong to their broadcasters.</p>
@@ -359,7 +359,6 @@ const SEED = [
  {name:'WOW 590 Omaha',short:'WOW',url:'https://us2.streamway.net/stream/wow',band:'AM',khz:590,country:'Nebraska, United States',code:'US',genre:'ESPN sports and Huskers talk'},
  {name:'ABC Deportes 660',short:'ABC',url:'https://playerservices.streamtheworld.com/api/livestream-redirect/ABC_NOTICIAS_660AM.mp3',band:'AM',khz:660,country:'Monterrey, Mexico',code:'MX',genre:'Sports talk and football'},
  {name:'ESPN 1000 Chicago',url:'https://live.amperwave.net/direct/goodkarma-wmvpammp3-ibc1',band:'AM',khz:1000,country:'United States',code:'US',genre:'Sports talk, Chicago teams'},
- {name:'Sports 1440 Edmonton',url:'https://newcap.leanstream.co/CKJRAM-MP3',band:'AM',khz:1440,country:'Alberta, Canada',code:'CA',genre:'Sports talk, Oilers hockey'},
  {name:'La 1030 AM',url:'https://playerservices.streamtheworld.com/api/livestream-redirect/XEQR_AM_SC',band:'MW',khz:1030,country:'Mexico',code:'MX',genre:'Sports and music'},
  {name:'Blu Radio Bogot\u00e1',short:'Blu Radio',url:'https://playerservices.streamtheworld.com/api/livestream-redirect/BLURADIO.mp3',band:'MW',khz:1350,country:'Colombia',code:'CO',genre:'Talk and sports, Bogot\u00e1'},
  {name:'Radio Marca',url:'https://playerservices.streamtheworld.com/api/livestream-redirect/RADIOMARCA_NACIONAL_SC',band:'LW',khz:249,country:'Spain',code:'ES',genre:'Sports talk, football'},
@@ -802,7 +801,7 @@ async function load(){
  try { adopt(await api.list()); } catch(e) { $('msg').textContent = 'Couldn\u2019t read the log; built-ins only.'; adopt(SEED.slice()); }
 }
 /* stations whose own terms bar outside players or links to their streams: kept off the log, even from an older saved log */
-const WITHDRAWN = new Set(["https://kspc.radioca.st/stream?type=http&nocache=41177", "https://icecast.kanm.org/listen", "https://radiomars.ice.infomaniak.ch/radiomars-128.mp3", "https://playerservices.streamtheworld.com/api/livestream-redirect/la_red_am910aac_sc", "https://piccpndali.v.myalicdn.com/audio/cctv5_2.m3u8", "https://playerservices.streamtheworld.com/api/livestream-redirect/knbramaac_sc", "https://stream.revma.ihrhls.com/zc7559/hls.m3u8", "https://sjsharks.streamguys1.com/sharks-player"]);
+const WITHDRAWN = new Set(["https://newcap.leanstream.co/CKJRAM-MP3", "https://kspc.radioca.st/stream?type=http&nocache=41177", "https://icecast.kanm.org/listen", "https://radiomars.ice.infomaniak.ch/radiomars-128.mp3", "https://playerservices.streamtheworld.com/api/livestream-redirect/la_red_am910aac_sc", "https://piccpndali.v.myalicdn.com/audio/cctv5_2.m3u8", "https://playerservices.streamtheworld.com/api/livestream-redirect/knbramaac_sc", "https://stream.revma.ihrhls.com/zc7559/hls.m3u8", "https://sjsharks.streamguys1.com/sharks-player"]);
 /* swap in a fresh list without retuning the station that is playing */
 function adopt(list){
  const u = current && current.url;

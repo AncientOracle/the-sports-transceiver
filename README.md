@@ -38,7 +38,7 @@ Each was heard playing in a browser on 22 December 2026. Medium-wave and AM stat
 | Radio Jambo | Kenya | SW | Sports, news and talk in Swahili |
 | East Africa Radio | Tanzania | SW | Football and sports talk in Swahili |
 
-The AM faceplate is for North American sports stations on their real AM frequencies: WOW 590 Omaha, ABC Deportes 660 Monterrey, ESPN LA 710, ESPN 1000 Chicago and Sports 1440 Edmonton.
+The AM faceplate is for North American sports stations on their real AM frequencies: WOW 590 Omaha, ABC Deportes 660 Monterrey, ESPN LA 710 and ESPN 1000 Chicago.
 
 The FM faceplate holds US college and public radio: KCSN 88.5 Cal State Northridge, WNYU 89.1 New York University, LAist 89.3, KCRW 89.9 Santa Monica College, WKCR 89.9 Columbia, WVBR 93.5 Cornell, KSFS San Francisco State, WHRB 95.3 Harvard, WREK 91.1 Georgia Tech, KGOU 106.3 University of Oklahoma, Radio K University of Minnesota and KCSB 91.9 UC Santa Barbara. Stations sit at their real frequencies where those fit the 88 to 92 dial; the others take an open slot, and the readout still shows their real frequency. These are the one exception to sports only.
 
