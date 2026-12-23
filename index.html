@@ -97,7 +97,7 @@ body:not(.eink) .meter{aspect-ratio:auto;top:calc(50% - 3px);height:calc(100% - 
 .scale text{font-size:10.5px}
 .scale{filter:drop-shadow(0 1px 1.2px rgba(40,18,4,.9))}
 .scale .bl{font:400 16px 'Limelight',serif;text-anchor:start;fill:#fbe9c0}.scale .bu{font-size:9.5px;text-anchor:start;fill:#f0cf8e}
-.scale .cap{font-size:10.5px;fill:#f0cf8e;letter-spacing:.08em;text-anchor:middle}.scale .cap .bl{font:400 15px 'Limelight',serif;fill:#fff3d2}
+.scale .cap{font:700 11px 'Josefin Sans',sans-serif;fill:#2a1206;paint-order:stroke;stroke:#ffd98d;stroke-width:2.6px;stroke-linejoin:round;letter-spacing:.08em;text-anchor:start}
 .marks g{cursor:pointer}
 .needle{position:absolute;z-index:2;top:5%;bottom:5%;width:3px;margin-left:-1.5px;background:linear-gradient(#e83a2e,#8e140d);border-radius:2px;box-shadow:0 0 6px rgba(255,80,40,.7);transition:left .05s linear}
 .needle::before{content:"";position:absolute;left:50%;top:-6px;width:11px;height:11px;margin-left:-5.5px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#b9bec2 60%,#6c7378)}
@@ -254,7 +254,7 @@ body.eink .marks text{fill:#000;stroke:#fff}body.eink .marks rect,body.eink .mar
 body.eink .deco b i,body.eink .deco::after{background:#000!important}
 body.eink .bands button[aria-checked=true]{background:#000!important;color:#fff!important}
 body.eink .power .lev{background:#fff!important;border:2px solid #000}body.eink .radio.on .power .lev{background:#000!important}body.eink .power .groove{background:#fff!important;border:2px solid #000}
-body.eink .fp,body.eink .dial{background:#fff!important}body.eink .scale .cap,body.eink .scale .cap .bl{fill:#000}
+body.eink .fp,body.eink .dial{background:#fff!important}body.eink .scale .cap{fill:#000;stroke:#fff}
 body.eink .switch .slot{background:#000!important}body.eink .switch button[aria-checked=true]{color:#fff}body.eink .switch button{color:#000}
 body.eink .switch .slot::before,body.eink .switch .slot::after{background:#fff!important}
 body.eink .w1{stroke:#000}body.eink .w2{stroke:#888}
@@ -323,7 +323,7 @@ body.eink .hint a,body.eink .log,body.eink .msg,body.eink .ver,body.eink .mode,b
   <div class="tools"><button type="button" id="copy">Copy log rows</button><button type="button" id="reload">Refresh log</button><button type="button" id="restore" hidden>Restore removed stations</button></div>
 
   <div class="mode" id="mode"></div>
-  <div class="ver">Edition of 23 December 2026, eleventh printing. Receiving log carried over from The Aether Ear, ninth printing.</div>
+  <div class="ver">Edition of 23 December 2026, twelfth printing. Receiving log carried over from The Aether Ear, ninth printing.</div>
  </section>
 
  <p class="foot">&copy; 2026 Cosmopolite. Vibe-coded with Claude. MIT licence. Stations belong to their broadcasters.</p>
@@ -455,7 +455,7 @@ function drawDial(){
    s += `<line class="${mj ? 'mj' : ''}" x1="${x1}" y1="${yb}" x2="${x1}" y2="${(yb + (mj ? 9 : 5)).toFixed(1)}"/>`;
    if (mj) s += `<text x="${x1}" y="${(yb + 21).toFixed(1)}">${b === 'SW' || b === 'FM' ? k / 1000 : k}</text>`;
   }
-  s += `<text class="cap" x="${W / 2}" y="${(H - 14).toFixed(1)}"><tspan class="bl">${b}</tspan>  ${S.name} · ${S.unit}</text>`;
+  s += `<text class="cap" x="${W / 2}" y="${(H - 14).toFixed(1)}">${S.name} · ${S.unit}</text>`;
   /* station names zig-zag above and below the line, kept clear of each other and of the window's edges */
   const ys = [yb - 11, yb + 22 + fs + 6, yb - 11 - fs - 5, yb + 22 + 2 * fs + 11], last = [-1e9, -1e9, -1e9, -1e9];
   let m = '', n = 0;
@@ -471,6 +471,9 @@ function drawDial(){
   });
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
   svg.innerHTML = `<g class="scale">${s}</g><g class="marks">${m}</g>`;
+  /* the band caption runs from the centre to the right end of the scale, shrunk if needed so it never leaves the window */
+  const cap = svg.querySelector('.cap'), room = W - R - W / 2;
+  if (cap && cap.getComputedTextLength) { const len = cap.getComputedTextLength(); if (len > room) cap.style.fontSize = (11 * room / len * .97).toFixed(2) + 'px'; }
  });
  showPlate(false);
  placeNeedle();
